@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Blade -->
+  <path d="M30 8h4v38h-4V8z" fill="#D4A14C"/>
+  <!-- Blade tip -->
+  <path d="M30 8l2-4 2 4h-4z" fill="#D4A14C"/>
+  <!-- Crossguard -->
+  <path d="M20 42h24v4H20v-4z" fill="#D4A14C"/>
+  <!-- Grip -->
+  <path d="M30 46h4v10h-4V46z" fill="#D4A14C"/>
+  <!-- Pommel -->
+  <circle cx="32" cy="58" r="4" fill="#D4A14C"/>
+  <!-- Fuller (blood groove) -->
+  <path d="M31 12h2v28h-2V12z" fill="#0B0F17" opacity="0.3"/>
+</svg>

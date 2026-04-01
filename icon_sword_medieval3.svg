@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Tapered blade -->
+  <path d="M29 10h6l-1 34h-4l-1-34z" fill="#D4A14C"/>
+  <!-- Sharp tip -->
+  <path d="M29 10l3-8 3 8h-6z" fill="#D4A14C"/>
+  <!-- Wide crossguard -->
+  <path d="M18 40h28v5H18v-5z" fill="#D4A14C"/>
+  <!-- Crossguard curves -->
+  <path d="M18 40c-4 0-6 2-6 5s2 3 6 3v-8z" fill="#D4A14C"/>
+  <path d="M46 40c4 0 6 2 6 5s-2 3-6 3v-8z" fill="#D4A14C"/>
+  <!-- Wrapped grip -->
+  <rect x="30" y="45" width="4" height="12" fill="#D4A14C"/>
+  <!-- Grip texture lines -->
+  <path d="M30 47h4M30 50h4M30 53h4" stroke="#0B0F17" stroke-width="0.5" opacity="0.4"/>
+  <!-- Round pommel -->
+  <circle cx="32" cy="60" r="4" fill="#D4A14C"/>
+</svg>

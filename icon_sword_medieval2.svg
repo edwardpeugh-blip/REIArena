@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Blade -->
+  <path d="M30 6h4v40h-4V6z" fill="#D4A14C"/>
+  <!-- Pointed tip -->
+  <path d="M30 6l2-6 2 6h-4z" fill="#D4A14C"/>
+  <!-- Ornate crossguard left -->
+  <path d="M14 40h18v6H14v-6z" fill="#D4A14C"/>
+  <!-- Ornate crossguard right -->
+  <path d="M32 40h18v6H32v-6z" fill="#D4A14C"/>
+  <!-- Crossguard detail -->
+  <circle cx="14" cy="43" r="3" fill="#D4A14C"/>
+  <circle cx="50" cy="43" r="3" fill="#D4A14C"/>
+  <!-- Grip -->
+  <path d="M30 46h4v10h-4V46z" fill="#D4A14C"/>
+  <!-- Diamond pommel -->
+  <path d="M32 56l-4 4 4 4 4-4-4-4z" fill="#D4A14C"/>
+</svg>
