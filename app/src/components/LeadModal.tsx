@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import ReactDOM from 'react-dom';
+import { createPortal } from 'react-dom';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -154,7 +154,7 @@ export default function LeadModal({ config, isOpen, onClose }: LeadModalProps) {
   // ── Render via portal — keeps modal outside GSAP-managed DOM tree ─────────
   const portalTarget = document.getElementById('modal-root') ?? document.body;
 
-  return ReactDOM.createPortal(
+  return createPortal(
     // Overlay
     <div
       ref={overlayRef}
