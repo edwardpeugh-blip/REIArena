@@ -70,9 +70,10 @@ export default function ChallengerSection({ onOpenModal }: ChallengerSectionProp
         0.7
       );
 
-      // Content panel animation (from left)
+      // Content panel animation — immediateRender:false prevents GSAP
+      // from baking opacity:0 as inline style at scrub position 0
       scrollTl.fromTo(content,
-        { x: '-18vw', opacity: 0 },
+        { x: '-18vw', opacity: 0, immediateRender: false },
         { x: 0, opacity: 1, ease: 'none' },
         0.08
       );
@@ -80,6 +81,12 @@ export default function ChallengerSection({ onOpenModal }: ChallengerSectionProp
         { x: '10vw', opacity: 0, ease: 'power2.in' },
         0.7
       );
+
+      // Force CTA button visible — overrides any GSAP-inherited opacity
+      const ctaButton = content.querySelector('.cta');
+      if (ctaButton) {
+        gsap.set(ctaButton, { opacity: 1, pointerEvents: 'auto', clearProps: 'none' });
+      }
 
       // Content internal elements (text only — cta/link excluded to
       // prevent GSAP scrub baking opacity:0 onto interactive buttons)
