@@ -2,8 +2,13 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Shield, Sword, Crown } from 'lucide-react';
+import { type LeadModalConfig } from '../components/LeadModal';
 
 gsap.registerPlugin(ScrollTrigger);
+
+interface TierOverviewSectionProps {
+  onOpenModal: (config: LeadModalConfig) => void;
+}
 
 interface TierCardProps {
   icon: React.ReactNode;
@@ -97,7 +102,7 @@ function TierCard({ icon, title, subtitle, description, cta, ctaAction, delay, d
   );
 }
 
-export default function TierOverviewSection() {
+export default function TierOverviewSection({ onOpenModal }: TierOverviewSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
@@ -188,7 +193,10 @@ export default function TierOverviewSection() {
           scrollTl.fromTo(body, { y: 14, opacity: 0 }, { y: 0, opacity: 1, ease: 'none' }, entranceStart + 0.04);
         }
         if (cta) {
-          scrollTl.fromTo(cta, { y: 10, opacity: 0 }, { y: 0, opacity: 1, ease: 'none' }, entranceStart + 0.06);
+          // immediateRender:false prevents opacity:0 being baked at scrub pos 0
+          scrollTl.fromTo(cta, { y: 10, opacity: 0, immediateRender: false }, { y: 0, opacity: 1, ease: 'none' }, entranceStart + 0.06);
+          // Force button visible and clickable after timeline setup
+          gsap.set(cta, { opacity: 1, pointerEvents: 'auto' });
         }
       });
 
@@ -196,13 +204,6 @@ export default function TierOverviewSection() {
 
     return () => ctx.revert();
   }, []);
-
-  const scrollToTier = (tierId: string) => {
-    const tierSection = document.getElementById(tierId);
-    if (tierSection) {
-      tierSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <section
@@ -247,7 +248,11 @@ export default function TierOverviewSection() {
           subtitle="Startup Level"
           description="Weekly insights, community access, and your first steps into the sand."
           cta="Join Free"
-          ctaAction={() => scrollToTier('contender')}
+          ctaAction={() => onOpenModal({
+            tag: 'arena-contender',
+            title: 'Join The Contender',
+            subtitle: 'Step into the arena. Build your foundation and start winning.',
+          })}
           delay={0}
           direction="left"
         />
@@ -259,7 +264,11 @@ export default function TierOverviewSection() {
           subtitle="Coaching Program"
           description="Live workshops, deal reviews, and direct mentorship from battle-tested investors."
           cta="Apply Now"
-          ctaAction={() => scrollToTier('challenger')}
+          ctaAction={() => onOpenModal({
+            tag: 'arena-challenger',
+            title: 'Apply For The Challenger',
+            subtitle: "Live workshops, deal reviews, and mentorship from investors who've won.",
+          })}
           delay={0.06}
           direction="center"
         />
@@ -271,7 +280,11 @@ export default function TierOverviewSection() {
           subtitle="Accelerator"
           description="1:1 mentorship, complete systems, and white-glove support for serious builders."
           cta="Book a Call"
-          ctaAction={() => scrollToTier('champion')}
+          ctaAction={() => onOpenModal({
+            tag: 'arena-champion',
+            title: 'Book Your Champion Call',
+            subtitle: '1:1 mentorship, complete systems, white-glove support. Reserved for the elite.',
+          })}
           delay={0}
           direction="right"
         />

@@ -97,7 +97,7 @@ function App() {
         <HeroSection />
         <CreedSection />
         <ArenaFloorSection />
-        <TierOverviewSection />
+        <TierOverviewSection onOpenModal={openModal} />
         <ContenderSection onOpenModal={openModal} />
         <ChallengerSection onOpenModal={openModal} />
         <ChampionSection onOpenModal={openModal} />
