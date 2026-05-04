@@ -172,7 +172,7 @@ export default function ChampionSection() {
       <div
         ref={contentRef}
         className="absolute left-[46vw] top-0 w-[54vw] h-full bg-arena-navy/78 flex items-center"
-        style={{ willChange: 'transform, opacity' }}
+        style={{ willChange: 'transform, opacity', pointerEvents: 'auto' }}
       >
         <div className="px-[8%] w-[84%]">
           {/* Eyebrow */}
@@ -203,6 +203,7 @@ export default function ChampionSection() {
           {/* CTA */}
           <button
             className="cta mt-8 px-8 py-4 bg-arena-gold text-arena-navy font-display font-semibold text-sm tracking-widest uppercase rounded-lg hover:bg-arena-gold-light transition-all duration-300 hover:shadow-gold-glow"
+            style={{ pointerEvents: 'auto', position: 'relative', zIndex: 20 }}
             onClick={() => setModalOpen(true)}
           >
             Book a Call
@@ -211,6 +212,7 @@ export default function ChampionSection() {
           {/* Secondary Link */}
           <button
             onClick={scrollToTiers}
+            style={{ pointerEvents: 'auto', position: 'relative', zIndex: 20 }}
             className="link mt-4 flex items-center gap-2 text-arena-gold text-sm hover:text-arena-gold-light transition-colors"
           >
             View accelerator details

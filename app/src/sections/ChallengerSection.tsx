@@ -124,7 +124,7 @@ export default function ChallengerSection() {
       config={{
         tag: 'arena-challenger',
         title: 'Apply For The Challenger',
-        subtitle: 'Live workshops, deal reviews, and mentorship from investors who've won.',
+        subtitle: "Live workshops, deal reviews, and mentorship from investors who've won.",
       }}
       isOpen={modalOpen}
       onClose={() => setModalOpen(false)}
@@ -153,7 +153,7 @@ export default function ChallengerSection() {
       <div
         ref={contentRef}
         className="absolute left-0 top-0 w-[54vw] h-full bg-arena-navy/78 flex items-center"
-        style={{ willChange: 'transform, opacity' }}
+        style={{ willChange: 'transform, opacity', pointerEvents: 'auto' }}
       >
         <div className="px-[10%] w-[80%]">
           {/* Eyebrow */}
@@ -184,6 +184,7 @@ export default function ChallengerSection() {
           {/* CTA */}
           <button
             className="cta mt-8 px-8 py-4 bg-arena-gold text-arena-navy font-display font-semibold text-sm tracking-widest uppercase rounded-lg hover:bg-arena-gold-light transition-all duration-300 hover:shadow-gold-glow"
+            style={{ pointerEvents: 'auto', position: 'relative', zIndex: 20 }}
             onClick={() => setModalOpen(true)}
           >
             Apply Now
@@ -192,6 +193,7 @@ export default function ChallengerSection() {
           {/* Secondary Link */}
           <button
             onClick={scrollToTiers}
+            style={{ pointerEvents: 'auto', position: 'relative', zIndex: 20 }}
             className="link mt-4 flex items-center gap-2 text-arena-gold text-sm hover:text-arena-gold-light transition-colors"
           >
             See the curriculum
