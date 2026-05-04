@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
+import LeadModal from '../components/LeadModal';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -108,6 +109,8 @@ export default function ChampionSection() {
     return () => ctx.revert();
   }, []);
 
+  const [modalOpen, setModalOpen] = useState(false);
+
   const scrollToTiers = () => {
     const tiersSection = document.getElementById('tiers');
     if (tiersSection) {
@@ -116,6 +119,16 @@ export default function ChampionSection() {
   };
 
   return (
+    <>
+    <LeadModal
+      config={{
+        tag: 'arena-champion',
+        title: 'Book Your Champion Call',
+        subtitle: '1:1 mentorship, complete systems, white-glove support. Reserved for the elite.',
+      }}
+      isOpen={modalOpen}
+      onClose={() => setModalOpen(false)}
+    />
     <section
       ref={sectionRef}
       id="champion"
@@ -188,7 +201,10 @@ export default function ChampionSection() {
           </p>
 
           {/* CTA */}
-          <button className="cta mt-8 px-8 py-4 bg-arena-gold text-arena-navy font-display font-semibold text-sm tracking-widest uppercase rounded-lg hover:bg-arena-gold-light transition-all duration-300 hover:shadow-gold-glow">
+          <button
+            className="cta mt-8 px-8 py-4 bg-arena-gold text-arena-navy font-display font-semibold text-sm tracking-widest uppercase rounded-lg hover:bg-arena-gold-light transition-all duration-300 hover:shadow-gold-glow"
+            onClick={() => setModalOpen(true)}
+          >
             Book a Call
           </button>
 
@@ -203,5 +219,6 @@ export default function ChampionSection() {
         </div>
       </div>
     </section>
+    </>
   );
 }

@@ -144,3 +144,7 @@ html {
 .animate-pulse-glow {
   animation: pulse-glow 2s ease-in-out infinite;
 }
+
+@keyframes lead-modal-spin {
+  to { transform: rotate(360deg); }
+}

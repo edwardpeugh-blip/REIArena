@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
+import LeadModal from '../components/LeadModal';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -108,6 +109,8 @@ export default function ContenderSection() {
     return () => ctx.revert();
   }, []);
 
+  const [modalOpen, setModalOpen] = useState(false);
+
   const scrollToTiers = () => {
     const tiersSection = document.getElementById('tiers');
     if (tiersSection) {
@@ -116,6 +119,16 @@ export default function ContenderSection() {
   };
 
   return (
+    <>
+    <LeadModal
+      config={{
+        tag: 'arena-contender',
+        title: 'Join The Contender',
+        subtitle: 'Step into the arena. Build your foundation and start winning.',
+      }}
+      isOpen={modalOpen}
+      onClose={() => setModalOpen(false)}
+    />
     <section
       ref={sectionRef}
       id="contender"
@@ -188,7 +201,10 @@ export default function ContenderSection() {
           </p>
 
           {/* CTA */}
-          <button className="cta mt-8 px-8 py-4 bg-arena-gold text-arena-navy font-display font-semibold text-sm tracking-widest uppercase rounded-lg hover:bg-arena-gold-light transition-all duration-300 hover:shadow-gold-glow">
+          <button
+            className="cta mt-8 px-8 py-4 bg-arena-gold text-arena-navy font-display font-semibold text-sm tracking-widest uppercase rounded-lg hover:bg-arena-gold-light transition-all duration-300 hover:shadow-gold-glow"
+            onClick={() => setModalOpen(true)}
+          >
             Join Free
           </button>
 
@@ -203,5 +219,6 @@ export default function ContenderSection() {
         </div>
       </div>
     </section>
+    </>
   );
 }
