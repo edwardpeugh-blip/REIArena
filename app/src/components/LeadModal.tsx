@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import React from 'react';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
 export interface LeadModalConfig {
   tag: 'arena-contender' | 'arena-challenger' | 'arena-champion';
-  title: string;        // e.g. "Join The Contender"
-  subtitle: string;     // short tier-flavoured line
+  title: string;
+  subtitle: string;
 }
 
 interface LeadModalProps {
-  config: LeadModalConfig;
+  config: LeadModalConfig | null;
   isOpen: boolean;
   onClose: () => void;
 }
@@ -42,7 +43,7 @@ export default function LeadModal({ config, isOpen, onClose }: LeadModalProps) {
   const [fields, setFields] = useState<FormFields>(EMPTY_FORM);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
-  const [visible, setVisible] = useState(false);        // drives CSS enter/exit
+  const [visible, setVisible] = useState(false);
   const overlayRef = useRef<HTMLDivElement>(null);
   const firstInputRef = useRef<HTMLInputElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -50,12 +51,10 @@ export default function LeadModal({ config, isOpen, onClose }: LeadModalProps) {
   // ── Open / close animation gate ───────────────────────────────────────────
   useEffect(() => {
     if (isOpen) {
-      // Mount first, animate next frame
       setVisible(false);
       requestAnimationFrame(() => {
         requestAnimationFrame(() => setVisible(true));
       });
-      // Focus first input after animation frame
       setTimeout(() => firstInputRef.current?.focus(), 80);
     } else {
       setVisible(false);
@@ -81,7 +80,7 @@ export default function LeadModal({ config, isOpen, onClose }: LeadModalProps) {
     };
   }, [status]);
 
-  // Trap Escape key
+  // Escape key
   useEffect(() => {
     if (!isOpen) return;
     const handleKey = (e: KeyboardEvent) => {
@@ -91,7 +90,7 @@ export default function LeadModal({ config, isOpen, onClose }: LeadModalProps) {
     return () => document.removeEventListener('keydown', handleKey);
   }, [isOpen]);
 
-  // Prevent body scroll while open
+  // Body scroll lock
   useEffect(() => {
     document.body.style.overflow = isOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
@@ -101,7 +100,6 @@ export default function LeadModal({ config, isOpen, onClose }: LeadModalProps) {
 
   const handleClose = () => {
     setVisible(false);
-    // Wait for exit animation before unmounting
     setTimeout(() => onClose(), 280);
   };
 
@@ -115,6 +113,7 @@ export default function LeadModal({ config, isOpen, onClose }: LeadModalProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!config) return;
     setStatus('loading');
     setErrorMsg('');
 
@@ -132,30 +131,23 @@ export default function LeadModal({ config, isOpen, onClose }: LeadModalProps) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-
-      if (!res.ok) {
-        throw new Error(`Server responded with ${res.status}`);
-      }
-
+      if (!res.ok) throw new Error(`Server responded with ${res.status}`);
       setStatus('success');
     } catch (err) {
       setStatus('error');
       setErrorMsg(
-        err instanceof Error
-          ? err.message
-          : 'Something went wrong. Please try again.'
+        err instanceof Error ? err.message : 'Something went wrong. Please try again.'
       );
     }
   };
 
-  // Don't render DOM at all when fully closed
+  // Nothing to show
   if (!isOpen && !visible) return null;
+  if (!config) return null;
 
-  // ── Render via portal — keeps modal outside GSAP-managed DOM tree ─────────
   const portalTarget = document.getElementById('modal-root') ?? document.body;
 
   return createPortal(
-    // Overlay
     <div
       ref={overlayRef}
       onClick={handleOverlayClick}
@@ -231,7 +223,6 @@ export default function LeadModal({ config, isOpen, onClose }: LeadModalProps) {
         {/* ── Success state ────────────────────────────────────────────── */}
         {status === 'success' ? (
           <div style={{ textAlign: 'center', padding: '2rem 0' }}>
-            {/* Gold checkmark */}
             <div style={{
               width: '64px',
               height: '64px',
@@ -267,7 +258,6 @@ export default function LeadModal({ config, isOpen, onClose }: LeadModalProps) {
             </p>
           </div>
         ) : (
-          /* ── Form state ──────────────────────────────────────────────── */
           <>
             {/* Header */}
             <div style={{ marginBottom: '1.75rem', paddingRight: '2rem' }}>
@@ -305,52 +295,17 @@ export default function LeadModal({ config, isOpen, onClose }: LeadModalProps) {
 
             {/* Form */}
             <form onSubmit={handleSubmit} noValidate>
-              {/* Row: First / Last */}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '0.75rem' }}>
-                <ModalField
-                  label="First Name"
-                  name="firstName"
-                  type="text"
-                  required
-                  value={fields.firstName}
-                  onChange={handleChange}
-                  ref={firstInputRef}
-                />
-                <ModalField
-                  label="Last Name"
-                  name="lastName"
-                  type="text"
-                  required
-                  value={fields.lastName}
-                  onChange={handleChange}
-                />
+                <ModalField label="First Name" name="firstName" type="text" required value={fields.firstName} onChange={handleChange} ref={firstInputRef} />
+                <ModalField label="Last Name" name="lastName" type="text" required value={fields.lastName} onChange={handleChange} />
               </div>
-
-              {/* Email */}
               <div style={{ marginBottom: '0.75rem' }}>
-                <ModalField
-                  label="Email"
-                  name="email"
-                  type="email"
-                  required
-                  value={fields.email}
-                  onChange={handleChange}
-                />
+                <ModalField label="Email" name="email" type="email" required value={fields.email} onChange={handleChange} />
               </div>
-
-              {/* Phone */}
               <div style={{ marginBottom: '1.25rem' }}>
-                <ModalField
-                  label="Phone"
-                  name="phone"
-                  type="tel"
-                  required
-                  value={fields.phone}
-                  onChange={handleChange}
-                />
+                <ModalField label="Phone" name="phone" type="tel" required value={fields.phone} onChange={handleChange} />
               </div>
 
-              {/* Error message */}
               {status === 'error' && (
                 <p style={{
                   fontFamily: "'Inter', sans-serif",
@@ -366,7 +321,6 @@ export default function LeadModal({ config, isOpen, onClose }: LeadModalProps) {
                 </p>
               )}
 
-              {/* Submit button */}
               <button
                 type="submit"
                 disabled={status === 'loading'}
@@ -404,16 +358,12 @@ export default function LeadModal({ config, isOpen, onClose }: LeadModalProps) {
                 }}
               >
                 {status === 'loading' ? (
-                  <>
-                    <LoadingSpinner />
-                    Sending…
-                  </>
+                  <><LoadingSpinner />Sending…</>
                 ) : (
                   'Enter The Arena'
                 )}
               </button>
 
-              {/* Fine print */}
               <p style={{
                 fontFamily: "'Inter', sans-serif",
                 fontSize: '0.72rem',
@@ -442,8 +392,6 @@ interface ModalFieldProps {
   value: string;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
-
-import React from 'react';
 
 const ModalField = React.forwardRef<HTMLInputElement, ModalFieldProps>(
   ({ label, name, type, required, value, onChange }, ref) => {
@@ -487,9 +435,7 @@ const ModalField = React.forwardRef<HTMLInputElement, ModalFieldProps>(
             width: '100%',
             padding: '0.6rem 0.75rem',
             background: 'rgba(20, 27, 38, 0.9)',
-            border: focused
-              ? '1px solid #D4A14C'
-              : '1px solid rgba(167,177,196,0.2)',
+            border: focused ? '1px solid #D4A14C' : '1px solid rgba(167,177,196,0.2)',
             borderRadius: '6px',
             color: '#F3F1EA',
             fontFamily: "'Inter', sans-serif",

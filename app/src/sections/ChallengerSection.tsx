@@ -1,12 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
-import LeadModal from '../components/LeadModal';
+import { type LeadModalConfig } from '../components/LeadModal';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function ChallengerSection() {
+interface ChallengerSectionProps {
+  onOpenModal: (config: LeadModalConfig) => void;
+}
+
+export default function ChallengerSection({ onOpenModal }: ChallengerSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
   const portraitRef = useRef<HTMLDivElement>(null);
@@ -102,8 +106,6 @@ export default function ChallengerSection() {
     return () => ctx.revert();
   }, []);
 
-  const [modalOpen, setModalOpen] = useState(false);
-
   const scrollToTiers = () => {
     const tiersSection = document.getElementById('tiers');
     if (tiersSection) {
@@ -112,16 +114,6 @@ export default function ChallengerSection() {
   };
 
   return (
-    <>
-    <LeadModal
-      config={{
-        tag: 'arena-challenger',
-        title: 'Apply For The Challenger',
-        subtitle: "Live workshops, deal reviews, and mentorship from investors who've won.",
-      }}
-      isOpen={modalOpen}
-      onClose={() => setModalOpen(false)}
-    />
     <section
       ref={sectionRef}
       id="challenger"
@@ -178,7 +170,11 @@ export default function ChallengerSection() {
           <button
             className="cta mt-8 px-8 py-4 bg-arena-gold text-arena-navy font-display font-semibold text-sm tracking-widest uppercase rounded-lg hover:bg-arena-gold-light transition-all duration-300 hover:shadow-gold-glow"
             style={{ pointerEvents: 'auto', position: 'relative', zIndex: 20 }}
-            onClick={() => setModalOpen(true)}
+            onClick={() => onOpenModal({
+              tag: 'arena-challenger',
+              title: 'Apply For The Challenger',
+              subtitle: "Live workshops, deal reviews, and mentorship from investors who've won.",
+            })}
           >
             Apply Now
           </button>
@@ -214,6 +210,5 @@ export default function ChallengerSection() {
         }}
       />
     </section>
-    </>
   );
 }
