@@ -42,13 +42,15 @@ export default function LeadModal({ config, isOpen, onClose }: LeadModalProps) {
   const [fields, setFields] = useState<FormFields>(EMPTY_FORM);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
-  const [visible, setVisible] = useState(false);        // drives CSS enter/exit
+  const [visible, setVisible] = useState(false);
+  console.log('[Arena] LeadModal render — isOpen:', isOpen, 'visible:', visible);        // drives CSS enter/exit
   const overlayRef = useRef<HTMLDivElement>(null);
   const firstInputRef = useRef<HTMLInputElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // ── Open / close animation gate ───────────────────────────────────────────
   useEffect(() => {
+    console.log('[Arena] isOpen effect fired, isOpen:', isOpen);
     if (isOpen) {
       // Mount first, animate next frame
       setVisible(false);
@@ -153,6 +155,7 @@ export default function LeadModal({ config, isOpen, onClose }: LeadModalProps) {
 
   // ── Render via portal — keeps modal outside GSAP-managed DOM tree ─────────
   const portalTarget = document.getElementById('modal-root') ?? document.body;
+  console.log('[Arena] portal target:', portalTarget);
 
   return createPortal(
     // Overlay

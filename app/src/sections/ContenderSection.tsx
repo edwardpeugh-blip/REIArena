@@ -204,7 +204,11 @@ export default function ContenderSection() {
           <button
             className="cta mt-8 px-8 py-4 bg-arena-gold text-arena-navy font-display font-semibold text-sm tracking-widest uppercase rounded-lg hover:bg-arena-gold-light transition-all duration-300 hover:shadow-gold-glow"
             style={{ pointerEvents: 'auto', position: 'relative', zIndex: 20 }}
-            onClick={() => setModalOpen(true)}
+            onClick={() => {
+              console.log('[Arena] JOIN FREE clicked, setting isOpen true');
+              console.log('[Arena] modal-root exists:', !!document.getElementById('modal-root'));
+              setModalOpen(true);
+            }}
           >
             Join Free
           </button>
