@@ -5,6 +5,7 @@ import App from './App.tsx'
 
 // Ensure modal portal target exists — programmatic creation is cache-proof
 // since the JS bundle updates correctly even when index.html is stale
+// v2: force hash rotation to bust browser + CDN cache
 if (!document.getElementById('modal-root')) {
   const modalRoot = document.createElement('div');
   modalRoot.id = 'modal-root';
