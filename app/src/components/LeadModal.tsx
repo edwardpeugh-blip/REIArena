@@ -40,6 +40,7 @@ const EMPTY_FORM: FormFields = {
 // ─── Component ───────────────────────────────────────────────────────────────
 
 export default function LeadModal({ config, isOpen, onClose }: LeadModalProps) {
+  console.log('[Arena] LeadModal rendered — isOpen:', isOpen);
   const [fields, setFields] = useState<FormFields>(EMPTY_FORM);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
