@@ -77,13 +77,12 @@ export default function ChampionSection() {
         0.7
       );
 
-      // Content internal elements
+      // Content internal elements (text only — cta/link excluded to
+      // prevent GSAP scrub baking opacity:0 onto interactive buttons)
       const eyebrow = content.querySelector('.eyebrow');
       const title = content.querySelector('.title');
       const subtitle = content.querySelector('.subtitle');
       const body = content.querySelector('.body');
-      const cta = content.querySelector('.cta');
-      const link = content.querySelector('.link');
 
       if (eyebrow) {
         scrollTl.fromTo(eyebrow, { y: 12, opacity: 0 }, { y: 0, opacity: 1, ease: 'none' }, 0.1);
@@ -96,12 +95,6 @@ export default function ChampionSection() {
       }
       if (body) {
         scrollTl.fromTo(body, { y: 12, opacity: 0 }, { y: 0, opacity: 1, ease: 'none' }, 0.16);
-      }
-      if (cta) {
-        scrollTl.fromTo(cta, { y: 10, opacity: 0, scale: 0.98 }, { y: 0, opacity: 1, scale: 1, ease: 'none' }, 0.18);
-      }
-      if (link) {
-        scrollTl.fromTo(link, { y: 8, opacity: 0 }, { y: 0, opacity: 1, ease: 'none' }, 0.2);
       }
 
     }, section);
