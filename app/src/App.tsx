@@ -21,10 +21,8 @@ function App() {
   const [modalOpen, setModalOpen] = useState(false);
 
   const openModal = (config: LeadModalConfig) => {
-    console.log('[Arena] onOpenModal called with config:', config);
     setModalConfig(config);
     setModalOpen(true);
-    console.log('[Arena] modalConfig set, modalOpen should be true');
   };
 
   const closeModal = () => {
@@ -82,7 +80,6 @@ function App() {
       <div className="grain-overlay" />
 
       {/* Single modal instance — lives at App root, zero contact with GSAP */}
-      {(() => { console.log('[Arena] LeadModal props — isOpen:', modalOpen, 'config:', modalConfig); return null; })()}
       <LeadModal
         config={modalConfig}
         isOpen={modalOpen}

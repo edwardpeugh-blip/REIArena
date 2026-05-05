@@ -146,7 +146,13 @@ export default function LeadModal({ config, isOpen, onClose }: LeadModalProps) {
   if (!isOpen && !visible) return null;
   if (!config) return null;
 
-  const portalTarget = document.getElementById('modal-root') ?? document.body;
+  // Guarantee portal target exists — creates it if index.html is stale
+  let portalTarget = document.getElementById('modal-root');
+  if (!portalTarget) {
+    portalTarget = document.createElement('div');
+    portalTarget.id = 'modal-root';
+    document.body.appendChild(portalTarget);
+  }
 
   return createPortal(
     <div
