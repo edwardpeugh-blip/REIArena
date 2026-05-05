@@ -2,13 +2,8 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Shield, Sword, Crown } from 'lucide-react';
-import { type LeadModalConfig } from '../components/LeadModal';
 
 gsap.registerPlugin(ScrollTrigger);
-
-interface TierOverviewSectionProps {
-  onOpenModal: (config: LeadModalConfig) => void;
-}
 
 interface TierCardProps {
   icon: React.ReactNode;
@@ -102,7 +97,7 @@ function TierCard({ icon, title, subtitle, description, cta, ctaAction, delay, d
   );
 }
 
-export default function TierOverviewSection({ onOpenModal }: TierOverviewSectionProps) {
+export default function TierOverviewSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
@@ -205,6 +200,10 @@ export default function TierOverviewSection({ onOpenModal }: TierOverviewSection
     return () => ctx.revert();
   }, []);
 
+  const scrollToTier = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <section
       ref={sectionRef}
@@ -248,11 +247,7 @@ export default function TierOverviewSection({ onOpenModal }: TierOverviewSection
           subtitle="Startup Level"
           description="Weekly insights, community access, and your first steps into the sand."
           cta="Join Free"
-          ctaAction={() => onOpenModal({
-            tag: 'arena-contender',
-            title: 'Join The Contender',
-            subtitle: 'Step into the arena. Build your foundation and start winning.',
-          })}
+          ctaAction={() => scrollToTier('contender')}
           delay={0}
           direction="left"
         />
@@ -264,11 +259,7 @@ export default function TierOverviewSection({ onOpenModal }: TierOverviewSection
           subtitle="Coaching Program"
           description="Live workshops, deal reviews, and direct mentorship from battle-tested investors."
           cta="Apply Now"
-          ctaAction={() => onOpenModal({
-            tag: 'arena-challenger',
-            title: 'Join The Challenger',
-            subtitle: 'Live workshops, deal reviews, and direct mentorship.',
-          })}
+          ctaAction={() => scrollToTier('challenger')}
           delay={0.06}
           direction="center"
         />
@@ -280,11 +271,7 @@ export default function TierOverviewSection({ onOpenModal }: TierOverviewSection
           subtitle="Accelerator"
           description="1:1 mentorship, complete systems, and white-glove support for serious builders."
           cta="Book a Call"
-          ctaAction={() => onOpenModal({
-            tag: 'arena-champion',
-            title: 'Join The Champion',
-            subtitle: '1:1 mentorship, complete systems, and white-glove support.',
-          })}
+          ctaAction={() => scrollToTier('champion')}
           delay={0}
           direction="right"
         />
