@@ -14,7 +14,7 @@ interface LeadModalProps {
 }
 
 const WEBHOOK_URL =
-  'https://services.leadconnectorhq.com/hooks/xt5pVGEk9PsmvFkWLzDm/webhook-trigger/75712fa6-cb67-41eb-88f9-3a6bbb10154e';
+  'https://services.leadconnectorhq.com/hooks/xt5pVGEk9PsmvFkWLzDm/webhook-trigger/57b67f7c-a801-4826-8944-0174fa7ded62';
 
 export default function LeadModal({ isOpen, config, onClose }: LeadModalProps) {
   const [firstName, setFirstName] = useState('');
