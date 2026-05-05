@@ -1,8 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import React from 'react';
-
-// ─── Types ───────────────────────────────────────────────────────────────────
 
 export interface LeadModalConfig {
   tag: 'arena-contender' | 'arena-challenger' | 'arena-champion';
@@ -11,319 +8,159 @@ export interface LeadModalConfig {
 }
 
 interface LeadModalProps {
-  config: LeadModalConfig | null;
   isOpen: boolean;
+  config: LeadModalConfig | null;
   onClose: () => void;
 }
-
-// ─── Constants ───────────────────────────────────────────────────────────────
 
 const WEBHOOK_URL =
   'https://services.leadconnectorhq.com/hooks/xt5pVGEk9PsmvFkWLzDm/webhook-trigger/1c136ed2-e5bf-44de-90cc-fedbcb799c44';
 
-// ─── Form state ──────────────────────────────────────────────────────────────
+export default function LeadModal({ isOpen, config, onClose }: LeadModalProps) {
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName]   = useState('');
+  const [email, setEmail]         = useState('');
+  const [phone, setPhone]         = useState('');
+  const [status, setStatus]       = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [errorMsg, setErrorMsg]   = useState('');
 
-interface FormFields {
-  firstName: string;
-  lastName: string;
-  email: string;
-  phone: string;
-}
-
-const EMPTY_FORM: FormFields = {
-  firstName: '',
-  lastName: '',
-  email: '',
-  phone: '',
-};
-
-// ─── Component ───────────────────────────────────────────────────────────────
-
-export default function LeadModal({ config, isOpen, onClose }: LeadModalProps) {
-  console.log('[Arena] LeadModal rendered — isOpen:', isOpen);
-  const [fields, setFields] = useState<FormFields>(EMPTY_FORM);
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-  const [errorMsg, setErrorMsg] = useState('');
-  const [visible, setVisible] = useState(false);
-  const overlayRef = useRef<HTMLDivElement>(null);
-  const firstInputRef = useRef<HTMLInputElement>(null);
-  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  // ── Open / close animation gate ───────────────────────────────────────────
+  // Reset form every time modal opens
   useEffect(() => {
     if (isOpen) {
-      setVisible(false);
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => setVisible(true));
-      });
-      setTimeout(() => firstInputRef.current?.focus(), 80);
-    } else {
-      setVisible(false);
-    }
-  }, [isOpen]);
-
-  // Reset form when modal opens fresh
-  useEffect(() => {
-    if (isOpen) {
-      setFields(EMPTY_FORM);
+      setFirstName('');
+      setLastName('');
+      setEmail('');
+      setPhone('');
       setStatus('idle');
       setErrorMsg('');
     }
   }, [isOpen]);
 
-  // Auto-close after success
+  // Auto-close 2s after success
   useEffect(() => {
-    if (status === 'success') {
-      closeTimerRef.current = setTimeout(() => handleClose(), 3000);
-    }
-    return () => {
-      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-    };
-  }, [status]);
+    if (status !== 'success') return;
+    const t = setTimeout(onClose, 2000);
+    return () => clearTimeout(t);
+  }, [status, onClose]);
 
-  // Escape key
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') handleClose();
-    };
-    document.addEventListener('keydown', handleKey);
-    return () => document.removeEventListener('keydown', handleKey);
-  }, [isOpen]);
-
-  // Body scroll lock
-  useEffect(() => {
-    document.body.style.overflow = isOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [isOpen]);
-
-  // ── Handlers ──────────────────────────────────────────────────────────────
-
-  const handleClose = () => {
-    setVisible(false);
-    setTimeout(() => onClose(), 280);
-  };
-
-  const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (e.target === overlayRef.current) handleClose();
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFields(prev => ({ ...prev, [e.target.name]: e.target.value }));
-  };
+  if (!isOpen || !config) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!config) return;
     setStatus('loading');
     setErrorMsg('');
-
-    const payload = {
-      firstName: fields.firstName.trim(),
-      lastName: fields.lastName.trim(),
-      email: fields.email.trim(),
-      phone: fields.phone.trim(),
-      tags: [config.tag],
-    };
-
     try {
       const res = await fetch(WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          firstName: firstName.trim(),
+          lastName: lastName.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          tags: [config.tag],
+        }),
       });
-      if (!res.ok) throw new Error(`Server responded with ${res.status}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setStatus('success');
     } catch (err) {
       setStatus('error');
-      setErrorMsg(
-        err instanceof Error ? err.message : 'Something went wrong. Please try again.'
-      );
+      setErrorMsg(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
     }
   };
 
-  // Nothing to show
-  if (!isOpen && !visible) return null;
-  if (!config) return null;
-
-  // Guarantee portal target exists — creates it if index.html is stale
-  let portalTarget = document.getElementById('modal-root');
-  if (!portalTarget) {
-    portalTarget = document.createElement('div');
-    portalTarget.id = 'modal-root';
-    document.body.appendChild(portalTarget);
+  // Create portal target inline — guaranteed to exist
+  let target = document.getElementById('modal-root');
+  if (!target) {
+    target = document.createElement('div');
+    target.id = 'modal-root';
+    document.body.appendChild(target);
   }
 
-  return createPortal(
+  // Use ReactDOM.createPortal via dynamic import fallback or render inline
+  // Render directly into a fixed overlay appended to body
+  const modal = (
     <div
-      ref={overlayRef}
-      onClick={handleOverlayClick}
-      aria-modal="true"
-      role="dialog"
-      aria-label={config.title}
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
       style={{
         position: 'fixed',
         inset: 0,
-        zIndex: 9000,
+        zIndex: 9999,
+        background: 'rgba(0,0,0,0.82)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         padding: '1rem',
-        backgroundColor: visible ? 'rgba(5, 14, 24, 0.82)' : 'rgba(5, 14, 24, 0)',
-        backdropFilter: visible ? 'blur(6px)' : 'blur(0px)',
-        WebkitBackdropFilter: visible ? 'blur(6px)' : 'blur(0px)',
-        transition: 'background-color 0.28s ease, backdrop-filter 0.28s ease',
       }}
     >
-      {/* Modal Panel */}
-      <div
-        style={{
-          position: 'relative',
-          width: '100%',
-          maxWidth: '480px',
-          backgroundColor: 'rgba(5, 14, 24, 0.97)',
-          border: '1px solid rgba(212, 161, 76, 0.35)',
-          borderRadius: '12px',
-          padding: 'clamp(1.5rem, 5vw, 2.5rem)',
-          boxShadow: '0 32px 80px rgba(0,0,0,0.75), 0 0 0 1px rgba(212,161,76,0.08)',
-          opacity: visible ? 1 : 0,
-          transform: visible ? 'translateY(0)' : 'translateY(18px)',
-          transition: 'opacity 0.28s ease, transform 0.28s ease',
-          willChange: 'opacity, transform',
-        }}
-      >
-        {/* Gold top accent bar */}
-        <div style={{
-          position: 'absolute',
-          top: 0,
-          left: '10%',
-          right: '10%',
-          height: '2px',
-          background: 'linear-gradient(90deg, transparent, #D4A14C, #F0D090, #D4A14C, transparent)',
-          borderRadius: '0 0 2px 2px',
-        }} />
-
-        {/* Close button */}
+      <div style={{
+        position: 'relative',
+        width: '100%',
+        maxWidth: '460px',
+        background: 'rgba(5,14,24,0.98)',
+        border: '1px solid rgba(212,161,76,0.4)',
+        borderRadius: '12px',
+        padding: '2rem',
+        boxShadow: '0 24px 64px rgba(0,0,0,0.7)',
+      }}>
+        {/* Close */}
         <button
-          onClick={handleClose}
-          aria-label="Close modal"
+          onClick={onClose}
           style={{
-            position: 'absolute',
-            top: '1rem',
-            right: '1rem',
-            background: 'none',
-            border: 'none',
-            color: '#D4A14C',
-            cursor: 'pointer',
-            padding: '0.25rem',
-            lineHeight: 1,
-            fontSize: '1.1rem',
-            opacity: 0.75,
-            transition: 'opacity 0.2s',
+            position: 'absolute', top: '1rem', right: '1rem',
+            background: 'none', border: 'none',
+            color: '#D4A14C', fontSize: '1.2rem',
+            cursor: 'pointer', lineHeight: 1, padding: '0.25rem',
           }}
-          onMouseEnter={e => (e.currentTarget.style.opacity = '1')}
-          onMouseLeave={e => (e.currentTarget.style.opacity = '0.75')}
-        >
-          ✕
-        </button>
+        >✕</button>
 
-        {/* ── Success state ────────────────────────────────────────────── */}
         {status === 'success' ? (
-          <div style={{ textAlign: 'center', padding: '2rem 0' }}>
+          <div style={{ textAlign: 'center', padding: '1.5rem 0' }}>
             <div style={{
-              width: '64px',
-              height: '64px',
-              borderRadius: '50%',
+              width: 60, height: 60, borderRadius: '50%',
               border: '2px solid #D4A14C',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              margin: '0 auto 1.5rem',
-              color: '#D4A14C',
-              fontSize: '1.75rem',
-              boxShadow: '0 0 24px rgba(212,161,76,0.3)',
-            }}>
-              ✓
-            </div>
-            <h3 style={{
-              fontFamily: "'Cinzel', serif",
-              color: '#F3F1EA',
-              fontSize: 'clamp(1.1rem, 3vw, 1.4rem)',
-              fontWeight: 700,
-              letterSpacing: '0.08em',
-              marginBottom: '0.75rem',
-            }}>
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              margin: '0 auto 1.25rem', color: '#D4A14C', fontSize: '1.8rem',
+            }}>✓</div>
+            <h3 style={{ fontFamily: "'Cinzel', serif", color: '#F3F1EA', fontSize: '1.2rem', fontWeight: 700, marginBottom: '0.5rem' }}>
               You're In The Arena
             </h3>
-            <p style={{
-              fontFamily: "'Inter', sans-serif",
-              color: 'rgba(243,241,234,0.7)',
-              fontSize: '0.9rem',
-              lineHeight: 1.6,
-            }}>
-              We received your information. A warrior's welcome awaits — check your inbox.
+            <p style={{ color: 'rgba(243,241,234,0.65)', fontSize: '0.9rem' }}>
+              We received your info. Check your inbox.
             </p>
           </div>
         ) : (
           <>
             {/* Header */}
-            <div style={{ marginBottom: '1.75rem', paddingRight: '2rem' }}>
+            <div style={{ marginBottom: '1.5rem', paddingRight: '1.5rem' }}>
               <span style={{
-                display: 'block',
-                fontFamily: "'IBM Plex Mono', monospace",
-                color: '#D4A14C',
-                fontSize: '0.7rem',
-                letterSpacing: '0.18em',
-                textTransform: 'uppercase',
-                marginBottom: '0.6rem',
-              }}>
-                {config.tag.toUpperCase()}
-              </span>
-              <h2 style={{
-                fontFamily: "'Cinzel', serif",
-                color: '#F3F1EA',
-                fontSize: 'clamp(1.2rem, 3.5vw, 1.6rem)',
-                fontWeight: 700,
-                letterSpacing: '0.06em',
-                lineHeight: 1.2,
-                marginBottom: '0.5rem',
-              }}>
+                display: 'block', fontFamily: "'IBM Plex Mono', monospace",
+                color: '#D4A14C', fontSize: '0.65rem', letterSpacing: '0.18em',
+                textTransform: 'uppercase', marginBottom: '0.5rem',
+              }}>{config.tag.toUpperCase()}</span>
+              <h2 style={{ fontFamily: "'Cinzel', serif", color: '#F3F1EA', fontSize: '1.4rem', fontWeight: 700, marginBottom: '0.4rem' }}>
                 {config.title}
               </h2>
-              <p style={{
-                fontFamily: "'Inter', sans-serif",
-                color: 'rgba(167,177,196,1)',
-                fontSize: '0.85rem',
-                lineHeight: 1.5,
-              }}>
+              <p style={{ color: 'rgba(167,177,196,1)', fontSize: '0.85rem' }}>
                 {config.subtitle}
               </p>
             </div>
 
-            {/* Form */}
-            <form onSubmit={handleSubmit} noValidate>
+            <form onSubmit={handleSubmit}>
+              {/* Name row */}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '0.75rem' }}>
-                <ModalField label="First Name" name="firstName" type="text" required value={fields.firstName} onChange={handleChange} ref={firstInputRef} />
-                <ModalField label="Last Name" name="lastName" type="text" required value={fields.lastName} onChange={handleChange} />
+                <Field label="First Name" value={firstName} onChange={setFirstName} autoComplete="given-name" required />
+                <Field label="Last Name"  value={lastName}  onChange={setLastName}  autoComplete="family-name" required />
               </div>
               <div style={{ marginBottom: '0.75rem' }}>
-                <ModalField label="Email" name="email" type="email" required value={fields.email} onChange={handleChange} />
+                <Field label="Email" type="email" value={email} onChange={setEmail} autoComplete="email" required />
               </div>
               <div style={{ marginBottom: '1.25rem' }}>
-                <ModalField label="Phone" name="phone" type="tel" required value={fields.phone} onChange={handleChange} />
+                <Field label="Phone" type="tel" value={phone} onChange={setPhone} autoComplete="tel" required />
               </div>
 
               {status === 'error' && (
-                <p style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: '0.8rem',
-                  color: '#e57373',
-                  marginBottom: '0.75rem',
-                  padding: '0.5rem 0.75rem',
-                  borderLeft: '2px solid #D4A14C',
-                  background: 'rgba(212,161,76,0.06)',
-                  borderRadius: '0 4px 4px 0',
-                }}>
+                <p style={{ color: '#e57373', fontSize: '0.8rem', marginBottom: '0.75rem', padding: '0.5rem 0.75rem', borderLeft: '2px solid #D4A14C', background: 'rgba(212,161,76,0.06)', borderRadius: '0 4px 4px 0' }}>
                   {errorMsg}
                 </p>
               )}
@@ -332,143 +169,64 @@ export default function LeadModal({ config, isOpen, onClose }: LeadModalProps) {
                 type="submit"
                 disabled={status === 'loading'}
                 style={{
-                  width: '100%',
-                  padding: '0.85rem 1.5rem',
-                  background: status === 'loading'
-                    ? 'rgba(212,161,76,0.5)'
-                    : 'linear-gradient(135deg, #D4A14C 0%, #F0D090 50%, #D4A14C 100%)',
-                  backgroundSize: '200% auto',
-                  color: '#0B0F17',
-                  fontFamily: "'Cinzel', serif",
-                  fontWeight: 700,
-                  fontSize: '0.8rem',
-                  letterSpacing: '0.14em',
-                  textTransform: 'uppercase',
-                  border: 'none',
-                  borderRadius: '8px',
+                  width: '100%', padding: '0.85rem',
+                  background: status === 'loading' ? 'rgba(212,161,76,0.4)' : 'linear-gradient(135deg,#D4A14C,#F0D090,#D4A14C)',
+                  color: '#0B0F17', border: 'none', borderRadius: '8px',
+                  fontFamily: "'Cinzel', serif", fontWeight: 700,
+                  fontSize: '0.8rem', letterSpacing: '0.14em', textTransform: 'uppercase',
                   cursor: status === 'loading' ? 'not-allowed' : 'pointer',
-                  transition: 'all 0.25s ease',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '0.5rem',
-                }}
-                onMouseEnter={e => {
-                  if (status !== 'loading') {
-                    (e.currentTarget as HTMLButtonElement).style.boxShadow = '0 0 30px rgba(212,161,76,0.45)';
-                    (e.currentTarget as HTMLButtonElement).style.backgroundPosition = 'right center';
-                  }
-                }}
-                onMouseLeave={e => {
-                  (e.currentTarget as HTMLButtonElement).style.boxShadow = 'none';
-                  (e.currentTarget as HTMLButtonElement).style.backgroundPosition = 'left center';
                 }}
               >
-                {status === 'loading' ? (
-                  <><LoadingSpinner />Sending…</>
-                ) : (
-                  'Enter The Arena'
-                )}
+                {status === 'loading' ? 'Sending…' : 'Enter The Arena'}
               </button>
 
-              <p style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: '0.72rem',
-                color: 'rgba(167,177,196,0.55)',
-                textAlign: 'center',
-                marginTop: '0.85rem',
-              }}>
+              <p style={{ textAlign: 'center', fontSize: '0.7rem', color: 'rgba(167,177,196,0.5)', marginTop: '0.75rem' }}>
                 No spam. Unsubscribe at any time.
               </p>
             </form>
           </>
         )}
       </div>
-    </div>,
-    portalTarget
+    </div>
   );
+
+  return createPortal(modal, target);
 }
 
-// ─── Sub-components ──────────────────────────────────────────────────────────
+// ── Simple field component ────────────────────────────────────────────────────
 
-interface ModalFieldProps {
-  label: string;
-  name: keyof FormFields;
-  type: string;
-  required?: boolean;
-  value: string;
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-}
-
-const ModalField = React.forwardRef<HTMLInputElement, ModalFieldProps>(
-  ({ label, name, type, required, value, onChange }, ref) => {
-    const [focused, setFocused] = useState(false);
-
-    return (
-      <div>
-        <label
-          htmlFor={`lead-${name}`}
-          style={{
-            display: 'block',
-            fontFamily: "'Exo 2', 'Inter', sans-serif",
-            fontSize: '0.7rem',
-            fontWeight: 600,
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
-            color: focused ? '#D4A14C' : 'rgba(167,177,196,0.8)',
-            marginBottom: '0.3rem',
-            transition: 'color 0.2s',
-          }}
-        >
-          {label}
-        </label>
-        <input
-          ref={ref}
-          id={`lead-${name}`}
-          name={name}
-          type={type}
-          required={required}
-          autoComplete={
-            name === 'firstName' ? 'given-name'
-            : name === 'lastName' ? 'family-name'
-            : name === 'email' ? 'email'
-            : 'tel'
-          }
-          value={value}
-          onChange={onChange}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
-          style={{
-            width: '100%',
-            padding: '0.6rem 0.75rem',
-            background: 'rgba(20, 27, 38, 0.9)',
-            border: focused ? '1px solid #D4A14C' : '1px solid rgba(167,177,196,0.2)',
-            borderRadius: '6px',
-            color: '#F3F1EA',
-            fontFamily: "'Inter', sans-serif",
-            fontSize: '0.9rem',
-            outline: 'none',
-            transition: 'border-color 0.2s, box-shadow 0.2s',
-            boxShadow: focused ? '0 0 0 3px rgba(212,161,76,0.12)' : 'none',
-            boxSizing: 'border-box',
-          }}
-        />
-      </div>
-    );
-  }
-);
-ModalField.displayName = 'ModalField';
-
-function LoadingSpinner() {
+function Field({
+  label, type = 'text', value, onChange, autoComplete, required,
+}: {
+  label: string; type?: string; value: string;
+  onChange: (v: string) => void; autoComplete?: string; required?: boolean;
+}) {
+  const [focused, setFocused] = useState(false);
   return (
-    <span style={{
-      display: 'inline-block',
-      width: '14px',
-      height: '14px',
-      border: '2px solid rgba(11,15,23,0.3)',
-      borderTopColor: '#0B0F17',
-      borderRadius: '50%',
-      animation: 'lead-modal-spin 0.7s linear infinite',
-    }} />
+    <div>
+      <label style={{
+        display: 'block', fontSize: '0.68rem', fontWeight: 600,
+        letterSpacing: '0.1em', textTransform: 'uppercase',
+        color: focused ? '#D4A14C' : 'rgba(167,177,196,0.75)',
+        marginBottom: '0.3rem',
+      }}>{label}</label>
+      <input
+        type={type}
+        required={required}
+        autoComplete={autoComplete}
+        value={value}
+        onChange={e => onChange(e.target.value)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        style={{
+          width: '100%', padding: '0.6rem 0.75rem',
+          background: 'rgba(20,27,38,0.9)',
+          border: focused ? '1px solid #D4A14C' : '1px solid rgba(167,177,196,0.2)',
+          borderRadius: '6px', color: '#F3F1EA',
+          fontSize: '0.9rem', outline: 'none', boxSizing: 'border-box',
+          boxShadow: focused ? '0 0 0 3px rgba(212,161,76,0.12)' : 'none',
+        }}
+      />
+    </div>
   );
 }

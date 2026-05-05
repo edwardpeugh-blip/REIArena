@@ -196,15 +196,11 @@ export default function ContenderSection({ onOpenModal }: ContenderSectionProps)
           <button
             className="cta mt-8 px-8 py-4 bg-arena-gold text-arena-navy font-display font-semibold text-sm tracking-widest uppercase rounded-lg hover:bg-arena-gold-light transition-all duration-300 hover:shadow-gold-glow"
             style={{ pointerEvents: 'auto', position: 'relative', zIndex: 20 }}
-            onClick={() => {
-              console.log('[Arena] JOIN FREE button clicked');
-              console.log('[Arena] calling onOpenModal');
-              onOpenModal({
-                tag: 'arena-contender',
-                title: 'Join The Contender',
-                subtitle: 'Step into the arena. Build your foundation and start winning.',
-              });
-            }}
+            onClick={() => onOpenModal({
+              tag: 'arena-contender',
+              title: 'Join The Contender',
+              subtitle: 'Step into the arena. Build your foundation and start winning.',
+            })}
           >
             Join Free
           </button>
