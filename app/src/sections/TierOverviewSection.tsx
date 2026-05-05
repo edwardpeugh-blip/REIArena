@@ -266,8 +266,8 @@ export default function TierOverviewSection({ onOpenModal }: TierOverviewSection
           cta="Apply Now"
           ctaAction={() => onOpenModal({
             tag: 'arena-challenger',
-            title: 'Apply For The Challenger',
-            subtitle: "Live workshops, deal reviews, and mentorship from investors who've won.",
+            title: 'Join The Challenger',
+            subtitle: 'Live workshops, deal reviews, and direct mentorship.',
           })}
           delay={0.06}
           direction="center"
@@ -282,8 +282,8 @@ export default function TierOverviewSection({ onOpenModal }: TierOverviewSection
           cta="Book a Call"
           ctaAction={() => onOpenModal({
             tag: 'arena-champion',
-            title: 'Book Your Champion Call',
-            subtitle: '1:1 mentorship, complete systems, white-glove support. Reserved for the elite.',
+            title: 'Join The Champion',
+            subtitle: '1:1 mentorship, complete systems, and white-glove support.',
           })}
           delay={0}
           direction="right"
