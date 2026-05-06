@@ -168,7 +168,7 @@ export default function ContenderSection({ onOpenModal }: ContenderSectionProps)
       >
         <div className="px-[8%] w-[84%]">
           {/* Eyebrow */}
-          <span className="eyebrow block font-mono text-arena-gold text-xs tracking-widest mb-4">
+          <span className="eyebrow block font-mono text-arena-gold text-xs tracking-widest mb-4" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.85), 0 1px 3px rgba(0,0,0,0.9)' }}>
             TIER 01
           </span>
 
@@ -176,18 +176,19 @@ export default function ContenderSection({ onOpenModal }: ContenderSectionProps)
           <h2 className="title font-display text-arena-cream font-bold" style={{
             fontSize: 'clamp(32px, 3.5vw, 56px)',
             lineHeight: 1.1,
-            letterSpacing: '0.08em'
+            letterSpacing: '0.08em',
+            textShadow: '0 2px 12px rgba(0,0,0,0.85), 0 1px 3px rgba(0,0,0,0.9)',
           }}>
             THE CONTENDER
           </h2>
 
           {/* Subtitle */}
-          <span className="subtitle block font-mono text-arena-gray-blue text-sm tracking-widest uppercase mt-2">
+          <span className="subtitle block font-mono text-arena-gray-blue text-sm tracking-widest uppercase mt-2" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.85), 0 1px 3px rgba(0,0,0,0.9)' }}>
             Startup Level
           </span>
 
           {/* Body */}
-          <p className="body mt-6 text-arena-cream/85 leading-relaxed max-w-lg" style={{ fontSize: 'clamp(14px, 1.2vw, 18px)' }}>
+          <p className="body mt-6 text-arena-cream/85 leading-relaxed max-w-lg" style={{ fontSize: 'clamp(14px, 1.2vw, 18px)', textShadow: '0 2px 12px rgba(0,0,0,0.85), 0 1px 3px rgba(0,0,0,0.9)' }}>
             You're stepping into the arena for the first time. Build your foundation with 
             weekly insights, community access, and the mindset to survive your first battles.
           </p>

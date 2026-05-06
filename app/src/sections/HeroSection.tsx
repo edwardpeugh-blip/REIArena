@@ -159,7 +159,8 @@ export default function HeroSection() {
             fontSize: 'clamp(44px, 6vw, 84px)',
             lineHeight: 0.95,
             letterSpacing: '0.1em',
-            perspective: '1000px'
+            perspective: '1000px',
+            textShadow: '0 2px 12px rgba(0,0,0,0.85), 0 1px 3px rgba(0,0,0,0.9)',
           }}
         >
           <span className="word inline-block">ENTER</span>{' '}
@@ -171,9 +172,25 @@ export default function HeroSection() {
         <p
           ref={subheadlineRef}
           className="mt-6 text-arena-gray-blue text-center max-w-xl"
-          style={{ fontSize: 'clamp(16px, 1.5vw, 22px)' }}
+          style={{
+            fontSize: 'clamp(16px, 1.5vw, 22px)',
+            textShadow: '0 2px 12px rgba(0,0,0,0.85), 0 1px 3px rgba(0,0,0,0.9)',
+          }}
         >
           Real estate mentorship for the ones who dare.
+        </p>
+
+        {/* Description */}
+        <p
+          className="mt-4 text-arena-cream/70 text-center"
+          style={{
+            fontSize: 'clamp(13px, 1.1vw, 17px)',
+            maxWidth: '600px',
+            lineHeight: 1.65,
+            textShadow: '0 2px 12px rgba(0,0,0,0.85), 0 1px 3px rgba(0,0,0,0.9)',
+          }}
+        >
+          The Arena is a real estate investment mentorship community with three membership tiers — Contender, Challenger, and Champion — each designed to meet you where you are and push you to the next level.
         </p>
 
         {/* CTA Buttons */}

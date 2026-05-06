@@ -95,10 +95,10 @@ function App() {
         <CreedSection />
         <ArenaFloorSection />
         <TierOverviewSection />
+        <TrainingSection />
         <ContenderSection onOpenModal={openModal} />
         <ChallengerSection onOpenModal={openModal} />
         <ChampionSection onOpenModal={openModal} />
-        <TrainingSection />
         <ContactSection />
       </main>
     </div>

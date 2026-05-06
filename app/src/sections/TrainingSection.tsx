@@ -207,7 +207,10 @@ export default function TrainingSection() {
               When you win, the arena wins. Our community is built on partnership, resilience, 
               and the shared commitment to becoming legends in the real estate arena.
             </p>
-            <button className="mt-6 px-6 py-3 border border-arena-gold text-arena-gold font-display text-xs tracking-widest uppercase rounded-lg hover:bg-arena-gold hover:text-arena-navy transition-all duration-300">
+            <button
+              className="mt-6 px-6 py-3 border border-arena-gold text-arena-gold font-display text-xs tracking-widest uppercase rounded-lg hover:bg-arena-gold hover:text-arena-navy transition-all duration-300"
+              onClick={() => document.getElementById('tiers')?.scrollIntoView({ behavior: 'smooth' })}
+            >
               Join the Legion
             </button>
           </div>
