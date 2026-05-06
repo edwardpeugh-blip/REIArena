@@ -160,7 +160,7 @@ export default function HeroSection() {
             lineHeight: 0.95,
             letterSpacing: '0.1em',
             perspective: '1000px',
-            textShadow: '0 2px 4px rgba(0,0,0,0.95), 0 4px 16px rgba(0,0,0,0.9), 0 8px 40px rgba(0,0,0,0.85), 0 16px 80px rgba(0,0,0,0.7)',
+            textShadow: '0 2px 4px rgba(0,0,0,0.4), 0 4px 20px rgba(0,0,0,0.4), 0 8px 60px rgba(0,0,0,0.35), 0 16px 120px rgba(0,0,0,0.3)',
           }}
         >
           <span className="word inline-block">ENTER</span>{' '}
@@ -174,7 +174,7 @@ export default function HeroSection() {
           className="mt-6 text-arena-gray-blue text-center max-w-xl"
           style={{
             fontSize: 'clamp(16px, 1.5vw, 22px)',
-            textShadow: '0 2px 4px rgba(0,0,0,0.95), 0 4px 16px rgba(0,0,0,0.9), 0 8px 40px rgba(0,0,0,0.85), 0 16px 80px rgba(0,0,0,0.7)',
+            textShadow: '0 2px 4px rgba(0,0,0,0.4), 0 4px 20px rgba(0,0,0,0.4), 0 8px 60px rgba(0,0,0,0.35), 0 16px 120px rgba(0,0,0,0.3)',
           }}
         >
           Real estate mentorship for the ones who dare.
@@ -187,7 +187,7 @@ export default function HeroSection() {
             fontSize: 'clamp(13px, 1.1vw, 17px)',
             maxWidth: '600px',
             lineHeight: 1.65,
-            textShadow: '0 2px 4px rgba(0,0,0,0.95), 0 4px 16px rgba(0,0,0,0.9), 0 8px 40px rgba(0,0,0,0.85), 0 16px 80px rgba(0,0,0,0.7)',
+            textShadow: '0 2px 4px rgba(0,0,0,0.4), 0 4px 20px rgba(0,0,0,0.4), 0 8px 60px rgba(0,0,0,0.35), 0 16px 120px rgba(0,0,0,0.3)',
           }}
         >
           The Arena is a real estate investment mentorship community with three membership tiers — Contender, Challenger, and Champion — each designed to meet you where you are and push you to the next level.
@@ -198,12 +198,14 @@ export default function HeroSection() {
           <button
             onClick={scrollToTiers}
             className="px-8 py-4 bg-arena-gold text-arena-navy font-display font-semibold text-sm tracking-widest uppercase rounded-lg hover:bg-arena-gold-light transition-all duration-300 hover:shadow-gold-glow"
+            style={{ boxShadow: '0 4px 20px rgba(0,0,0,0.5), 0 8px 40px rgba(0,0,0,0.4)' }}
           >
             Enter the Arena
           </button>
           <button
             onClick={scrollToCreed}
             className="px-8 py-4 border-2 border-arena-gold text-arena-gold font-display font-semibold text-sm tracking-widest uppercase rounded-lg hover:bg-arena-gold hover:text-arena-navy transition-all duration-300"
+            style={{ boxShadow: '0 4px 20px rgba(0,0,0,0.5), 0 8px 40px rgba(0,0,0,0.4)' }}
           >
             Read Our Creed
           </button>

@@ -124,7 +124,7 @@ export default function CreedSection() {
               lineHeight: 1.1,
               letterSpacing: '0.08em',
               perspective: '1000px',
-              textShadow: '0 2px 4px rgba(0,0,0,0.95), 0 4px 16px rgba(0,0,0,0.9), 0 8px 40px rgba(0,0,0,0.85), 0 16px 80px rgba(0,0,0,0.7)',
+              textShadow: '0 2px 4px rgba(0,0,0,0.4), 0 4px 20px rgba(0,0,0,0.4), 0 8px 60px rgba(0,0,0,0.35), 0 16px 120px rgba(0,0,0,0.3)',
             }}
           >
             <span className="word inline-block">IT</span>{' '}
@@ -140,7 +140,7 @@ export default function CreedSection() {
           <p
             ref={bodyRef}
             className="mt-8 text-arena-cream/90 leading-relaxed"
-            style={{ fontSize: 'clamp(15px, 1.4vw, 20px)', textShadow: '0 2px 4px rgba(0,0,0,0.95), 0 4px 16px rgba(0,0,0,0.9), 0 8px 40px rgba(0,0,0,0.85), 0 16px 80px rgba(0,0,0,0.7)' }}
+            style={{ fontSize: 'clamp(15px, 1.4vw, 20px)', textShadow: '0 2px 4px rgba(0,0,0,0.4), 0 4px 20px rgba(0,0,0,0.4), 0 8px 60px rgba(0,0,0,0.35), 0 16px 120px rgba(0,0,0,0.3)' }}
           >
             The credit belongs to the man actually in the arena—whose face is marred by dust, 
             sweat, and blood; who strives valiantly; who comes up short again and again, because 
@@ -152,7 +152,7 @@ export default function CreedSection() {
           <span
             ref={attributionRef}
             className="inline-block mt-8 font-mono text-arena-gold text-sm tracking-widest"
-            style={{ textShadow: '0 2px 4px rgba(0,0,0,0.95), 0 4px 16px rgba(0,0,0,0.9), 0 8px 40px rgba(0,0,0,0.85), 0 16px 80px rgba(0,0,0,0.7)' }}
+            style={{ textShadow: '0 2px 4px rgba(0,0,0,0.4), 0 4px 20px rgba(0,0,0,0.4), 0 8px 60px rgba(0,0,0,0.35), 0 16px 120px rgba(0,0,0,0.3)' }}
           >
             — THEODORE ROOSEVELT
           </span>

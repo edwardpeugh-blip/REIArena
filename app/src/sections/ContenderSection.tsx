@@ -168,7 +168,7 @@ export default function ContenderSection({ onOpenModal }: ContenderSectionProps)
       >
         <div className="px-[8%] w-[84%]">
           {/* Eyebrow */}
-          <span className="eyebrow block font-mono text-arena-gold text-xs tracking-widest mb-4" style={{ textShadow: '0 2px 4px rgba(0,0,0,0.95), 0 4px 16px rgba(0,0,0,0.9), 0 8px 40px rgba(0,0,0,0.85), 0 16px 80px rgba(0,0,0,0.7)' }}>
+          <span className="eyebrow block font-mono text-arena-gold text-xs tracking-widest mb-4" style={{ textShadow: '0 2px 4px rgba(0,0,0,0.4), 0 4px 20px rgba(0,0,0,0.4), 0 8px 60px rgba(0,0,0,0.35), 0 16px 120px rgba(0,0,0,0.3)' }}>
             TIER 01
           </span>
 
@@ -177,18 +177,18 @@ export default function ContenderSection({ onOpenModal }: ContenderSectionProps)
             fontSize: 'clamp(32px, 3.5vw, 56px)',
             lineHeight: 1.1,
             letterSpacing: '0.08em',
-            textShadow: '0 2px 4px rgba(0,0,0,0.95), 0 4px 16px rgba(0,0,0,0.9), 0 8px 40px rgba(0,0,0,0.85), 0 16px 80px rgba(0,0,0,0.7)',
+            textShadow: '0 2px 4px rgba(0,0,0,0.4), 0 4px 20px rgba(0,0,0,0.4), 0 8px 60px rgba(0,0,0,0.35), 0 16px 120px rgba(0,0,0,0.3)',
           }}>
             THE CONTENDER
           </h2>
 
           {/* Subtitle */}
-          <span className="subtitle block font-mono text-arena-gray-blue text-sm tracking-widest uppercase mt-2" style={{ textShadow: '0 2px 4px rgba(0,0,0,0.95), 0 4px 16px rgba(0,0,0,0.9), 0 8px 40px rgba(0,0,0,0.85), 0 16px 80px rgba(0,0,0,0.7)' }}>
+          <span className="subtitle block font-mono text-arena-gray-blue text-sm tracking-widest uppercase mt-2" style={{ textShadow: '0 2px 4px rgba(0,0,0,0.4), 0 4px 20px rgba(0,0,0,0.4), 0 8px 60px rgba(0,0,0,0.35), 0 16px 120px rgba(0,0,0,0.3)' }}>
             Startup Level
           </span>
 
           {/* Body */}
-          <p className="body mt-6 text-arena-cream/85 leading-relaxed max-w-lg" style={{ fontSize: 'clamp(14px, 1.2vw, 18px)', textShadow: '0 2px 4px rgba(0,0,0,0.95), 0 4px 16px rgba(0,0,0,0.9), 0 8px 40px rgba(0,0,0,0.85), 0 16px 80px rgba(0,0,0,0.7)' }}>
+          <p className="body mt-6 text-arena-cream/85 leading-relaxed max-w-lg" style={{ fontSize: 'clamp(14px, 1.2vw, 18px)', textShadow: '0 2px 4px rgba(0,0,0,0.4), 0 4px 20px rgba(0,0,0,0.4), 0 8px 60px rgba(0,0,0,0.35), 0 16px 120px rgba(0,0,0,0.3)' }}>
             You're stepping into the arena for the first time. Build your foundation with 
             weekly insights, community access, and the mindset to survive your first battles.
           </p>
@@ -196,7 +196,7 @@ export default function ContenderSection({ onOpenModal }: ContenderSectionProps)
           {/* CTA */}
           <button
             className="cta mt-8 px-8 py-4 bg-arena-gold text-arena-navy font-display font-semibold text-sm tracking-widest uppercase rounded-lg hover:bg-arena-gold-light transition-all duration-300 hover:shadow-gold-glow"
-            style={{ pointerEvents: 'auto', position: 'relative', zIndex: 20 }}
+            style={{ pointerEvents: 'auto', position: 'relative', zIndex: 20, boxShadow: '0 4px 20px rgba(0,0,0,0.5), 0 8px 40px rgba(0,0,0,0.4)' }}
             onClick={() => onOpenModal({
               tag: 'arena-contender',
               title: 'Join The Contender',
