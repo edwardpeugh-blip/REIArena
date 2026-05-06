@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from './components/Navigation';
@@ -12,6 +13,8 @@ import ChampionSection from './sections/ChampionSection';
 import TrainingSection from './sections/TrainingSection';
 import ContactSection from './sections/ContactSection';
 import LeadModal, { type LeadModalConfig } from './components/LeadModal';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsAndConditions from './pages/TermsAndConditions';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -74,7 +77,7 @@ function App() {
     };
   }, []);
 
-  return (
+  const homePage = (
     <div className="relative bg-arena-navy min-h-screen">
       {/* Grain Overlay */}
       <div className="grain-overlay" />
@@ -102,6 +105,14 @@ function App() {
         <ContactSection />
       </main>
     </div>
+  );
+
+  return (
+    <Routes>
+      <Route path="/" element={homePage} />
+      <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+      <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+    </Routes>
   );
 }
 

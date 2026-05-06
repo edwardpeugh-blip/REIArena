@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Phone, Mail, Send } from 'lucide-react';
@@ -276,8 +277,8 @@ export default function ContactSection() {
             <span className="font-display text-arena-gold text-sm tracking-widest">REI ARENA</span>
           </div>
           <div className="flex items-center gap-6">
-            <a href="#" className="text-arena-gray-blue text-sm hover:text-arena-gold transition-colors">Privacy</a>
-            <a href="#" className="text-arena-gray-blue text-sm hover:text-arena-gold transition-colors">Terms</a>
+            <Link to="/privacy-policy" className="text-arena-gray-blue text-sm hover:text-arena-gold transition-colors">Privacy</Link>
+            <Link to="/terms-and-conditions" className="text-arena-gray-blue text-sm hover:text-arena-gold transition-colors">Terms</Link>
           </div>
           <p className="text-arena-gray-blue/60 text-sm">
             © 2026 The REI Arena. All rights reserved.
