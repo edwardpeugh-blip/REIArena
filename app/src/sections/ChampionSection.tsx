@@ -168,7 +168,7 @@ export default function ChampionSection({ onOpenModal }: ChampionSectionProps) {
       >
         <div className="px-[8%] w-[84%]">
           {/* Eyebrow */}
-          <span className="eyebrow block font-mono text-arena-gold text-xs tracking-widest mb-4" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.85), 0 1px 3px rgba(0,0,0,0.9)' }}>
+          <span className="eyebrow block font-mono text-arena-gold text-xs tracking-widest mb-4" style={{ textShadow: '0 2px 4px rgba(0,0,0,0.95), 0 4px 16px rgba(0,0,0,0.9), 0 8px 40px rgba(0,0,0,0.85), 0 16px 80px rgba(0,0,0,0.7)' }}>
             TIER 03
           </span>
 
@@ -177,18 +177,18 @@ export default function ChampionSection({ onOpenModal }: ChampionSectionProps) {
             fontSize: 'clamp(32px, 3.5vw, 56px)',
             lineHeight: 1.1,
             letterSpacing: '0.08em',
-            textShadow: '0 2px 12px rgba(0,0,0,0.85), 0 1px 3px rgba(0,0,0,0.9)',
+            textShadow: '0 2px 4px rgba(0,0,0,0.95), 0 4px 16px rgba(0,0,0,0.9), 0 8px 40px rgba(0,0,0,0.85), 0 16px 80px rgba(0,0,0,0.7)',
           }}>
             THE CHAMPION
           </h2>
 
           {/* Subtitle */}
-          <span className="subtitle block font-mono text-arena-gray-blue text-sm tracking-widest uppercase mt-2" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.85), 0 1px 3px rgba(0,0,0,0.9)' }}>
+          <span className="subtitle block font-mono text-arena-gray-blue text-sm tracking-widest uppercase mt-2" style={{ textShadow: '0 2px 4px rgba(0,0,0,0.95), 0 4px 16px rgba(0,0,0,0.9), 0 8px 40px rgba(0,0,0,0.85), 0 16px 80px rgba(0,0,0,0.7)' }}>
             Accelerator
           </span>
 
           {/* Body */}
-          <p className="body mt-6 text-arena-cream/85 leading-relaxed max-w-lg" style={{ fontSize: 'clamp(14px, 1.2vw, 18px)', textShadow: '0 2px 12px rgba(0,0,0,0.85), 0 1px 3px rgba(0,0,0,0.9)' }}>
+          <p className="body mt-6 text-arena-cream/85 leading-relaxed max-w-lg" style={{ fontSize: 'clamp(14px, 1.2vw, 18px)', textShadow: '0 2px 4px rgba(0,0,0,0.95), 0 4px 16px rgba(0,0,0,0.9), 0 8px 40px rgba(0,0,0,0.85), 0 16px 80px rgba(0,0,0,0.7)' }}>
             You're not just playing the game—you're building the arena. Get 1:1 mentorship, 
             complete systems, and white-glove support to scale your real estate empire.
           </p>

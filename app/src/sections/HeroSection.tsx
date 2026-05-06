@@ -160,7 +160,7 @@ export default function HeroSection() {
             lineHeight: 0.95,
             letterSpacing: '0.1em',
             perspective: '1000px',
-            textShadow: '0 2px 12px rgba(0,0,0,0.85), 0 1px 3px rgba(0,0,0,0.9)',
+            textShadow: '0 2px 4px rgba(0,0,0,0.95), 0 4px 16px rgba(0,0,0,0.9), 0 8px 40px rgba(0,0,0,0.85), 0 16px 80px rgba(0,0,0,0.7)',
           }}
         >
           <span className="word inline-block">ENTER</span>{' '}
@@ -174,7 +174,7 @@ export default function HeroSection() {
           className="mt-6 text-arena-gray-blue text-center max-w-xl"
           style={{
             fontSize: 'clamp(16px, 1.5vw, 22px)',
-            textShadow: '0 2px 12px rgba(0,0,0,0.85), 0 1px 3px rgba(0,0,0,0.9)',
+            textShadow: '0 2px 4px rgba(0,0,0,0.95), 0 4px 16px rgba(0,0,0,0.9), 0 8px 40px rgba(0,0,0,0.85), 0 16px 80px rgba(0,0,0,0.7)',
           }}
         >
           Real estate mentorship for the ones who dare.
@@ -187,7 +187,7 @@ export default function HeroSection() {
             fontSize: 'clamp(13px, 1.1vw, 17px)',
             maxWidth: '600px',
             lineHeight: 1.65,
-            textShadow: '0 2px 12px rgba(0,0,0,0.85), 0 1px 3px rgba(0,0,0,0.9)',
+            textShadow: '0 2px 4px rgba(0,0,0,0.95), 0 4px 16px rgba(0,0,0,0.9), 0 8px 40px rgba(0,0,0,0.85), 0 16px 80px rgba(0,0,0,0.7)',
           }}
         >
           The Arena is a real estate investment mentorship community with three membership tiers — Contender, Challenger, and Champion — each designed to meet you where you are and push you to the next level.
