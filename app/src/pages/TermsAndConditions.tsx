@@ -162,7 +162,6 @@ export default function TermsAndConditions() {
             <p>If you have any questions about these Terms and Conditions, please contact us:</p>
             <div className="mt-2 pl-2 space-y-1">
               <p><strong className="text-arena-cream">REI Arena</strong></p>
-              <p>2433 The Plaza, Charlotte, NC</p>
               <p>Email: <a href="mailto:hello@reiarena.com" className="text-arena-gold hover:text-arena-gold-light transition-colors">hello@reiarena.com</a></p>
               <p>Phone: (704) 310-1280</p>
             </div>
