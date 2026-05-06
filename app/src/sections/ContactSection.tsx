@@ -1,9 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Phone, Mail, MapPin, Send } from 'lucide-react';
+import { Phone, Mail, Send } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const WEBHOOK_URL =
+  'https://services.leadconnectorhq.com/hooks/xt5pVGEk9PsmvFkWLzDm/webhook-trigger/dc97915d-3814-4b2b-ba11-1fb7c0d23017';
+
+type SubmitStatus = 'idle' | 'loading' | 'success' | 'error';
 
 export default function ContactSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -15,10 +20,10 @@ export default function ContactSection() {
     name: '',
     email: '',
     phone: '',
-    message: ''
+    message: '',
   });
-
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<SubmitStatus>('idle');
+  const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -29,7 +34,6 @@ export default function ContactSection() {
     if (!section || !content || !form || !footer) return;
 
     const ctx = gsap.context(() => {
-      // Content animation
       gsap.fromTo(content,
         { x: -60, opacity: 0 },
         {
@@ -42,11 +46,10 @@ export default function ContactSection() {
             start: 'top 80%',
             end: 'top 55%',
             scrub: 0.4,
-          }
+          },
         }
       );
 
-      // Form animation
       gsap.fromTo(form,
         { x: 60, opacity: 0, rotateY: 8 },
         {
@@ -60,11 +63,10 @@ export default function ContactSection() {
             start: 'top 80%',
             end: 'top 55%',
             scrub: 0.4,
-          }
+          },
         }
       );
 
-      // Footer animation
       gsap.fromTo(footer,
         { opacity: 0 },
         {
@@ -76,26 +78,46 @@ export default function ContactSection() {
             start: 'top 95%',
             end: 'top 85%',
             scrub: 0.4,
-          }
+          },
         }
       );
-
     }, section);
 
     return () => ctx.revert();
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3000);
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
-      ...prev,
-      [e.target.name]: e.target.value
-    }));
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus('loading');
+    setErrorMsg('');
+
+    const nameParts = formData.name.trim().split(/\s+/);
+    const firstName = nameParts[0] ?? '';
+    const lastName = nameParts.slice(1).join(' ');
+
+    try {
+      const res = await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          firstName,
+          lastName,
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          message: formData.message.trim(),
+          tags: ['arena-contact'],
+        }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setStatus('success');
+    } catch (err) {
+      setStatus('error');
+      setErrorMsg(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+    }
   };
 
   return (
@@ -105,7 +127,7 @@ export default function ContactSection() {
       className="relative w-full bg-arena-navy py-20 px-6 z-[18]"
     >
       {/* Subtle tunnel background */}
-      <div 
+      <div
         className="absolute inset-0 opacity-[0.08]"
         style={{
           backgroundImage: 'url(/hero_tunnel.jpg)',
@@ -118,17 +140,20 @@ export default function ContactSection() {
         <div className="grid md:grid-cols-2 gap-12 items-start">
           {/* Left Content */}
           <div ref={contentRef}>
-            <h2 
+            <h2
               className="font-display text-arena-cream font-bold"
               style={{
                 fontSize: 'clamp(32px, 3.5vw, 52px)',
                 lineHeight: 1.1,
-                letterSpacing: '0.08em'
+                letterSpacing: '0.08em',
               }}
             >
               Enter the Arena.
             </h2>
-            <p className="mt-4 text-arena-gray-blue leading-relaxed max-w-md" style={{ fontSize: 'clamp(14px, 1.1vw, 17px)' }}>
+            <p
+              className="mt-4 text-arena-gray-blue leading-relaxed max-w-md"
+              style={{ fontSize: 'clamp(14px, 1.1vw, 17px)' }}
+            >
               Tell us your story. Share your ambitions. We'll help you choose the path that leads to your victory.
             </p>
 
@@ -146,22 +171,16 @@ export default function ContactSection() {
                 </div>
                 <span className="text-arena-cream">hello@reiarena.com</span>
               </div>
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-full bg-arena-gold/10 flex items-center justify-center">
-                  <MapPin className="w-4 h-4 text-arena-gold" />
-                </div>
-                <span className="text-arena-cream">2433 The Plaza, Charlotte, NC</span>
-              </div>
             </div>
           </div>
 
           {/* Right Form */}
-          <div 
+          <div
             ref={formRef}
             className="bg-arena-navy-light border border-arena-gold/20 rounded-xl p-6 md:p-8"
             style={{ perspective: '1000px' }}
           >
-            {submitted ? (
+            {status === 'success' ? (
               <div className="text-center py-12">
                 <div className="w-16 h-16 rounded-full bg-arena-gold/20 flex items-center justify-center mx-auto mb-4">
                   <Send className="w-8 h-8 text-arena-gold" />
@@ -226,12 +245,20 @@ export default function ContactSection() {
                     placeholder="Tell us your story..."
                   />
                 </div>
+
+                {status === 'error' && (
+                  <p className="text-red-400 text-sm px-3 py-2 border-l-2 border-arena-gold bg-arena-gold/5 rounded-r">
+                    {errorMsg}
+                  </p>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full px-8 py-4 bg-arena-gold text-arena-navy font-display font-semibold text-sm tracking-widest uppercase rounded-lg hover:bg-arena-gold-light transition-all duration-300 hover:shadow-gold-glow flex items-center justify-center gap-2"
+                  disabled={status === 'loading'}
+                  className="w-full px-8 py-4 bg-arena-gold text-arena-navy font-display font-semibold text-sm tracking-widest uppercase rounded-lg hover:bg-arena-gold-light transition-all duration-300 hover:shadow-gold-glow flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Send className="w-4 h-4" />
-                  Send Message
+                  {status === 'loading' ? 'Sending…' : 'Send Message'}
                 </button>
               </form>
             )}
