@@ -41,7 +41,8 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Inter', sans-serif;
-    overflow-x: hidden;
+    /* clip hides sideways overflow without turning the page into a second scroller */
+    overflow-x: clip;
   }
   
   h1, h2, h3, h4, h5, h6 {
@@ -113,9 +114,24 @@
   background: #D4A14C;
 }
 
-/* Smooth scroll for anchor links */
+/* Keep native scrolling. CSS smooth scrolling fights GSAP scrub. */
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Animation keyframes */

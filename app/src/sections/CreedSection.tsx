@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { pinVars, prefersReducedMotion } from '../lib/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,62 +21,37 @@ export default function CreedSection() {
 
     if (!section || !bg || !headline || !body || !attribution) return;
 
+    if (prefersReducedMotion()) return;
+
     const ctx = gsap.context(() => {
       const scrollTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: '+=130%',
-          pin: true,
-          scrub: 0.6,
-        }
+        scrollTrigger: pinVars(section),
       });
 
-      // Background animation
       scrollTl.fromTo(bg,
-        { scale: 1.10, y: '10vh', opacity: 0.6 },
-        { scale: 1.00, y: 0, opacity: 1, ease: 'none' },
+        { scale: 1.06 },
+        { scale: 1, ease: 'none', duration: 1 },
         0
       );
-      scrollTl.to(bg,
-        { scale: 1.06, y: '-8vh', opacity: 0, ease: 'power2.in' },
-        0.7
-      );
 
-      // Headline words animation
       const words = headline.querySelectorAll('.word');
       scrollTl.fromTo(words,
-        { y: '10vh', opacity: 0, rotateX: 22 },
-        { y: 0, opacity: 1, rotateX: 0, stagger: 0.02, ease: 'none' },
+        { y: '6vh', opacity: 0 },
+        { y: 0, opacity: 1, stagger: 0.012, ease: 'power1.out', duration: 0.55 },
         0
       );
-      scrollTl.to(words,
-        { y: '-12vh', opacity: 0, ease: 'power2.in' },
-        0.7
-      );
 
-      // Body paragraph animation
       scrollTl.fromTo(body,
-        { y: '8vh', opacity: 0 },
-        { y: 0, opacity: 1, ease: 'none' },
-        0.08
-      );
-      scrollTl.to(body,
-        { y: '-8vh', opacity: 0, ease: 'power2.in' },
-        0.7
+        { y: '4vh', opacity: 0 },
+        { y: 0, opacity: 1, ease: 'power1.out', duration: 0.6 },
+        0.06
       );
 
-      // Attribution animation
       scrollTl.fromTo(attribution,
-        { y: '6vh', opacity: 0 },
-        { y: 0, opacity: 1, ease: 'none' },
+        { y: '3vh', opacity: 0 },
+        { y: 0, opacity: 1, ease: 'power1.out', duration: 0.5 },
         0.12
       );
-      scrollTl.to(attribution,
-        { opacity: 0, ease: 'power2.in' },
-        0.7
-      );
-
     }, section);
 
     return () => ctx.revert();
@@ -85,30 +61,32 @@ export default function CreedSection() {
     <section
       ref={sectionRef}
       id="creed"
-      className="relative w-screen h-screen overflow-hidden z-[11]"
+      className="relative w-full h-dvh overflow-hidden"
     >
       {/* Background Image */}
       <div
         ref={bgRef}
         className="absolute inset-0 w-full h-full"
+        role="img"
+        aria-label="Stone corridor inside the arena"
         style={{
           backgroundImage: 'url(/corridor_stone.jpg)',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
-          willChange: 'transform, opacity'
         }}
       />
 
-      {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-arena-navy/70" />
+      <div className="absolute inset-0 bg-arena-navy/70" aria-hidden="true" />
 
       {/* Side Light Leaks */}
       <div 
         className="absolute left-0 top-0 w-[18vw] h-full pointer-events-none"
+        aria-hidden="true"
         style={{ background: 'linear-gradient(90deg, rgba(0,0,0,0.55), transparent)' }}
       />
       <div 
         className="absolute right-0 top-0 w-[18vw] h-full pointer-events-none"
+        aria-hidden="true"
         style={{ background: 'linear-gradient(-90deg, rgba(0,0,0,0.55), transparent)' }}
       />
 

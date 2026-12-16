@@ -2,6 +2,9 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Target, BookOpen, Users } from 'lucide-react';
+import { type LeadModalConfig } from '../components/LeadModal';
+import { prefersReducedMotion } from '../lib/motion';
+import { TIER_LEADS } from '../lib/tiers';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -23,7 +26,11 @@ const features = [
   }
 ];
 
-export default function TrainingSection() {
+interface TrainingSectionProps {
+  onOpenModal: (config: LeadModalConfig) => void;
+}
+
+export default function TrainingSection({ onOpenModal }: TrainingSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
@@ -36,6 +43,7 @@ export default function TrainingSection() {
     const community = communityRef.current;
 
     if (!section || !heading || !cards || !community) return;
+    if (prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
       // Heading animation
@@ -50,7 +58,7 @@ export default function TrainingSection() {
             trigger: heading,
             start: 'top 80%',
             end: 'top 55%',
-            scrub: 0.4,
+            scrub: 0.15,
           }
         }
       );
@@ -70,7 +78,7 @@ export default function TrainingSection() {
               trigger: card,
               start: 'top 85%',
               end: 'top 60%',
-              scrub: 0.4,
+              scrub: 0.15,
             }
           }
         );
@@ -92,7 +100,7 @@ export default function TrainingSection() {
               trigger: communityText,
               start: 'top 80%',
               end: 'top 55%',
-              scrub: 0.4,
+              scrub: 0.15,
             }
           }
         );
@@ -110,7 +118,7 @@ export default function TrainingSection() {
               trigger: communityImage,
               start: 'top 80%',
               end: 'top 55%',
-              scrub: 0.4,
+              scrub: 0.15,
             }
           }
         );
@@ -125,11 +133,12 @@ export default function TrainingSection() {
     <section
       ref={sectionRef}
       id="training"
-      className="relative w-full bg-arena-navy-light py-20 px-6 z-[17]"
+      className="relative w-full bg-arena-navy-light py-20 px-6"
     >
       {/* Subtle stone texture overlay */}
       <div 
         className="absolute inset-0 opacity-5"
+        aria-hidden="true"
         style={{
           backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4A14C' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
         }}
@@ -181,6 +190,8 @@ export default function TrainingSection() {
           {/* Image */}
           <div 
             className="community-image relative h-64 md:h-80 rounded-xl overflow-hidden"
+            role="img"
+            aria-label="Tiered stone stands of the arena"
             style={{
               backgroundImage: 'url(/tiered_stands.jpg)',
               backgroundSize: 'cover',
@@ -208,8 +219,9 @@ export default function TrainingSection() {
               and the shared commitment to becoming legends in the real estate arena.
             </p>
             <button
+              type="button"
               className="mt-6 px-6 py-3 border border-arena-gold text-arena-gold font-display text-xs tracking-widest uppercase rounded-lg hover:bg-arena-gold hover:text-arena-navy transition-all duration-300"
-              onClick={() => document.getElementById('tiers')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => onOpenModal(TIER_LEADS.contender)}
             >
               Join the Legion
             </button>

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { Link } from 'react-router-dom';
 
 export interface LeadModalConfig {
   tag: 'arena-contender' | 'arena-challenger' | 'arena-champion';
@@ -81,6 +82,9 @@ export default function LeadModal({ isOpen, config, onClose }: LeadModalProps) {
   // Render directly into a fixed overlay appended to body
   const modal = (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lead-modal-title"
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
       style={{
         position: 'fixed',
@@ -105,7 +109,9 @@ export default function LeadModal({ isOpen, config, onClose }: LeadModalProps) {
       }}>
         {/* Close */}
         <button
+          type="button"
           onClick={onClose}
+          aria-label="Close"
           style={{
             position: 'absolute', top: '1rem', right: '1rem',
             background: 'none', border: 'none',
@@ -122,7 +128,7 @@ export default function LeadModal({ isOpen, config, onClose }: LeadModalProps) {
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               margin: '0 auto 1.25rem', color: '#D4A14C', fontSize: '1.8rem',
             }}>✓</div>
-            <h3 style={{ fontFamily: "'Cinzel', serif", color: '#F3F1EA', fontSize: '1.2rem', fontWeight: 700, marginBottom: '0.5rem' }}>
+            <h3 id="lead-modal-title" style={{ fontFamily: "'Cinzel', serif", color: '#F3F1EA', fontSize: '1.2rem', fontWeight: 700, marginBottom: '0.5rem' }}>
               You're In The Arena
             </h3>
             <p style={{ color: 'rgba(243,241,234,0.65)', fontSize: '0.9rem' }}>
@@ -138,7 +144,7 @@ export default function LeadModal({ isOpen, config, onClose }: LeadModalProps) {
                 color: '#D4A14C', fontSize: '0.65rem', letterSpacing: '0.18em',
                 textTransform: 'uppercase', marginBottom: '0.5rem',
               }}>{config.tag.toUpperCase()}</span>
-              <h2 style={{ fontFamily: "'Cinzel', serif", color: '#F3F1EA', fontSize: '1.4rem', fontWeight: 700, marginBottom: '0.4rem' }}>
+              <h2 id="lead-modal-title" style={{ fontFamily: "'Cinzel', serif", color: '#F3F1EA', fontSize: '1.4rem', fontWeight: 700, marginBottom: '0.4rem' }}>
                 {config.title}
               </h2>
               <p style={{ color: 'rgba(167,177,196,1)', fontSize: '0.85rem' }}>
@@ -180,7 +186,11 @@ export default function LeadModal({ isOpen, config, onClose }: LeadModalProps) {
                 {status === 'loading' ? 'Sending…' : 'Enter The Arena'}
               </button>
 
-              <p style={{ textAlign: 'center', fontSize: '0.7rem', color: 'rgba(167,177,196,0.5)', marginTop: '0.75rem' }}>
+              <p style={{ textAlign: 'center', fontSize: '0.72rem', lineHeight: 1.5, color: 'rgba(167,177,196,0.75)', marginTop: '0.85rem' }}>
+                By submitting, you agree to be contacted by The REI Arena by phone, text, and email. Message and data rates may apply. Consent isn't a condition of purchase.{' '}
+                <Link to="/privacy-policy" onClick={onClose} style={{ color: '#D4A14C' }}>Privacy Policy</Link>
+              </p>
+              <p style={{ textAlign: 'center', fontSize: '0.7rem', color: 'rgba(167,177,196,0.5)', marginTop: '0.5rem' }}>
                 No spam. Unsubscribe at any time.
               </p>
             </form>
