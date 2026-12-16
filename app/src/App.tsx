@@ -16,6 +16,7 @@ import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsAndConditions from './pages/TermsAndConditions';
 import NotFound from './pages/NotFound';
 import Seo from './components/Seo';
+import SectionFade from './components/SectionFade';
 import { scrollToId } from './lib/motion';
 
 function HomeHashScroll() {
@@ -71,6 +72,7 @@ function App() {
         <ChampionSection onOpenModal={openModal} />
         <ContactSection />
       </main>
+      <SectionFade />
     </div>
   );
 
