@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Phone, Mail, Send } from 'lucide-react';
+import ConsentNote from '../components/ConsentNote';
+import { prefersReducedMotion } from '../lib/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -33,6 +35,7 @@ export default function ContactSection() {
     const footer = footerRef.current;
 
     if (!section || !content || !form || !footer) return;
+    if (prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(content,
@@ -46,7 +49,7 @@ export default function ContactSection() {
             trigger: content,
             start: 'top 80%',
             end: 'top 55%',
-            scrub: 0.4,
+            scrub: 0.15,
           },
         }
       );
@@ -63,7 +66,7 @@ export default function ContactSection() {
             trigger: form,
             start: 'top 80%',
             end: 'top 55%',
-            scrub: 0.4,
+            scrub: 0.15,
           },
         }
       );
@@ -78,7 +81,7 @@ export default function ContactSection() {
             trigger: footer,
             start: 'top 95%',
             end: 'top 85%',
-            scrub: 0.4,
+            scrub: 0.15,
           },
         }
       );
@@ -125,11 +128,12 @@ export default function ContactSection() {
     <section
       ref={sectionRef}
       id="contact"
-      className="relative w-full bg-arena-navy py-20 px-6 z-[18]"
+      className="relative w-full bg-arena-navy py-20 px-6"
     >
       {/* Subtle tunnel background */}
       <div
         className="absolute inset-0 opacity-[0.08]"
+        aria-hidden="true"
         style={{
           backgroundImage: 'url(/hero_tunnel.jpg)',
           backgroundSize: 'cover',
@@ -164,13 +168,13 @@ export default function ContactSection() {
                 <div className="w-10 h-10 rounded-full bg-arena-gold/10 flex items-center justify-center">
                   <Phone className="w-4 h-4 text-arena-gold" />
                 </div>
-                <span className="text-arena-cream">(704) 310-1280</span>
+                <a href="tel:+17043101280" className="text-arena-cream hover:text-arena-gold transition-colors">(704) 310-1280</a>
               </div>
               <div className="flex items-center gap-4">
                 <div className="w-10 h-10 rounded-full bg-arena-gold/10 flex items-center justify-center">
                   <Mail className="w-4 h-4 text-arena-gold" />
                 </div>
-                <span className="text-arena-cream">hello@reiarena.com</span>
+                <a href="mailto:hello@reiarena.com" className="text-arena-cream hover:text-arena-gold transition-colors">hello@reiarena.com</a>
               </div>
             </div>
           </div>
@@ -261,6 +265,7 @@ export default function ContactSection() {
                   <Send className="w-4 h-4" />
                   {status === 'loading' ? 'Sending…' : 'Send Message'}
                 </button>
+                <ConsentNote />
               </form>
             )}
           </div>
@@ -280,8 +285,10 @@ export default function ContactSection() {
             <Link to="/privacy-policy" className="text-arena-gray-blue text-sm hover:text-arena-gold transition-colors">Privacy</Link>
             <Link to="/terms-and-conditions" className="text-arena-gray-blue text-sm hover:text-arena-gold transition-colors">Terms</Link>
           </div>
-          <p className="text-arena-gray-blue/60 text-sm">
-            © 2026 The REI Arena. All rights reserved.
+          <p className="text-arena-gray-blue/60 text-sm text-center">
+            © 2026 The REI Arena, LLC
+            <span className="mx-2">·</span>
+            Charlotte, NC
           </p>
         </div>
       </footer>

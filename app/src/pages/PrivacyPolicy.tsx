@@ -33,7 +33,7 @@ export default function PrivacyPolicy() {
 
   return (
     <div className="relative bg-arena-navy min-h-screen">
-      <div className="grain-overlay" />
+      <div className="grain-overlay" aria-hidden="true" />
       <Navigation />
 
       <main className="relative z-10 max-w-4xl mx-auto px-6 pt-32 pb-24">
@@ -130,7 +130,7 @@ export default function PrivacyPolicy() {
               <li><strong className="text-arena-cream">Opt-out of marketing</strong> — unsubscribe from marketing emails at any time via the unsubscribe link in any email, or by contacting us directly</li>
               <li><strong className="text-arena-cream">Data portability</strong> — request a portable copy of your data in a common format</li>
             </ul>
-            <p>To exercise any of these rights, contact us at <strong className="text-arena-gold">hello@reiarena.com</strong> with your full name and request. We will respond within 30 days.</p>
+            <p>To exercise any of these rights, contact us at <a href="mailto:hello@reiarena.com" className="text-arena-gold hover:text-arena-gold-light transition-colors">hello@reiarena.com</a> with your full name and request. We will respond within 30 days.</p>
           </Section>
 
           <Section title="7. Data Security">
@@ -150,7 +150,7 @@ export default function PrivacyPolicy() {
             <div className="mt-2 pl-2 space-y-1">
               <p><strong className="text-arena-cream">REI Arena</strong></p>
               <p>Email: <a href="mailto:hello@reiarena.com" className="text-arena-gold hover:text-arena-gold-light transition-colors">hello@reiarena.com</a></p>
-              <p>Phone: (704) 310-1280</p>
+              <p>Phone: <a href="tel:+17043101280" className="text-arena-gold hover:text-arena-gold-light transition-colors">(704) 310-1280</a></p>
             </div>
           </Section>
         </div>
@@ -174,7 +174,7 @@ export default function PrivacyPolicy() {
             <Link to="/privacy-policy" className="text-arena-gold text-sm font-mono tracking-widest">Privacy</Link>
             <Link to="/terms-and-conditions" className="text-arena-gray-blue text-sm hover:text-arena-gold transition-colors">Terms</Link>
           </div>
-          <p className="text-arena-gray-blue/60 text-sm">© 2026 The REI Arena. All rights reserved.</p>
+          <p className="text-arena-gray-blue/60 text-sm text-center">© 2026 The REI Arena, LLC<span className="mx-2">·</span>Charlotte, NC</p>
         </div>
       </footer>
     </div>

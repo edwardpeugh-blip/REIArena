@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { pinVars, prefersReducedMotion, scrollToId } from '../lib/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,93 +21,63 @@ export default function ArenaFloorSection() {
 
     if (!section || !bg || !headline || !subheadline || !cta) return;
 
+    if (prefersReducedMotion()) return;
+
     const ctx = gsap.context(() => {
       const scrollTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: '+=130%',
-          pin: true,
-          scrub: 0.6,
-        }
+        scrollTrigger: pinVars(section),
       });
 
-      // Background animation
       scrollTl.fromTo(bg,
-        { scale: 1.12, opacity: 0 },
-        { scale: 1.00, opacity: 1, ease: 'none' },
+        { scale: 1.06 },
+        { scale: 1, ease: 'none', duration: 1 },
         0
       );
-      scrollTl.to(bg,
-        { scale: 1.05, y: '-6vh', opacity: 0, ease: 'power2.in' },
-        0.7
-      );
 
-      // Headline animation
       scrollTl.fromTo(headline,
-        { y: '12vh', opacity: 0, rotateX: 18 },
-        { y: 0, opacity: 1, rotateX: 0, ease: 'none' },
+        { y: '8vh', opacity: 0 },
+        { y: 0, opacity: 1, ease: 'power1.out', duration: 0.55 },
         0
       );
-      scrollTl.to(headline,
-        { y: '-10vh', opacity: 0, ease: 'power2.in' },
-        0.7
-      );
 
-      // Subheadline animation
       scrollTl.fromTo(subheadline,
-        { y: '8vh', opacity: 0 },
-        { y: 0, opacity: 1, ease: 'none' },
-        0.1
-      );
-      scrollTl.to(subheadline,
-        { y: '-6vh', opacity: 0, ease: 'power2.in' },
-        0.7
+        { y: '5vh', opacity: 0 },
+        { y: 0, opacity: 1, ease: 'power1.out', duration: 0.55 },
+        0.08
       );
 
-      // CTA animation
       scrollTl.fromTo(cta,
-        { y: '10vh', opacity: 0, scale: 0.96 },
-        { y: 0, opacity: 1, scale: 1, ease: 'none' },
+        { y: '4vh', opacity: 0 },
+        { y: 0, opacity: 1, ease: 'power1.out', duration: 0.5 },
         0.14
       );
-      scrollTl.to(cta,
-        { y: '-6vh', opacity: 0, ease: 'power2.in' },
-        0.7
-      );
-
     }, section);
 
     return () => ctx.revert();
   }, []);
 
-  const scrollToTiers = () => {
-    const tiersSection = document.getElementById('tiers');
-    if (tiersSection) {
-      tiersSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const scrollToTiers = () => scrollToId('tiers');
 
   return (
     <section
       ref={sectionRef}
       id="arena-floor"
-      className="relative w-screen h-screen overflow-hidden z-[12]"
+      className="relative w-full h-dvh overflow-hidden"
     >
       {/* Background Image */}
       <div
         ref={bgRef}
         className="absolute inset-0 w-full h-full"
+        role="img"
+        aria-label="The arena floor at dusk"
         style={{
           backgroundImage: 'url(/arena_floor_wide.jpg)',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
-          willChange: 'transform, opacity'
         }}
       />
 
-      {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-arena-navy/80 via-arena-navy/40 to-arena-navy/60" />
+      <div className="absolute inset-0 bg-gradient-to-t from-arena-navy/80 via-arena-navy/40 to-arena-navy/60" aria-hidden="true" />
 
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center justify-center h-full px-6">
@@ -136,6 +107,7 @@ export default function ArenaFloorSection() {
         {/* CTA Button */}
         <button
           ref={ctaRef}
+          type="button"
           onClick={scrollToTiers}
           className="mt-10 px-8 py-4 bg-arena-gold text-arena-navy font-display font-semibold text-sm tracking-widest uppercase rounded-lg hover:bg-arena-gold-light transition-all duration-300 hover:shadow-gold-glow"
         >

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ChevronDown } from 'lucide-react';
+import { pinVars, prefersReducedMotion, scrollToId } from '../lib/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,6 +12,7 @@ export default function HeroSection() {
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const subheadlineRef = useRef<HTMLParagraphElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
+  const descriptionRef = useRef<HTMLParagraphElement>(null);
   const scrollHintRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -19,12 +21,14 @@ export default function HeroSection() {
     const headline = headlineRef.current;
     const subheadline = subheadlineRef.current;
     const cta = ctaRef.current;
+    const description = descriptionRef.current;
     const scrollHint = scrollHintRef.current;
 
-    if (!section || !bg || !headline || !subheadline || !cta || !scrollHint) return;
+    if (!section || !bg || !headline || !subheadline || !cta || !description || !scrollHint) return;
+
+    if (prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
-      // Auto-play entrance animation on load
       const loadTl = gsap.timeline({ defaults: { ease: 'power2.out' } });
 
       // Background entrance
@@ -62,51 +66,45 @@ export default function HeroSection() {
         '-=0.2'
       );
 
-      // Scroll-driven exit animation
+      // The exit plays across the whole short pin, so the first scroll moves the scene.
       const scrollTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: '+=130%',
-          pin: true,
-          scrub: 0.6,
-          onLeaveBack: () => {
-            // Reset to visible when scrolling back to top
-            gsap.set([headline, subheadline, cta, scrollHint], { opacity: 1, y: 0 });
-            gsap.set(bg, { scale: 1, y: 0 });
-          }
-        }
+        scrollTrigger: pinVars(section),
       });
 
-      // EXIT phase (70% - 100%)
       scrollTl.fromTo(headline,
         { y: 0, opacity: 1 },
-        { y: '-18vh', opacity: 0, ease: 'power2.in' },
-        0.7
+        { y: '-10vh', opacity: 0, ease: 'none', duration: 1 },
+        0
       );
 
       scrollTl.fromTo(subheadline,
         { y: 0, opacity: 1 },
-        { y: '-14vh', opacity: 0, ease: 'power2.in' },
-        0.72
+        { y: '-8vh', opacity: 0, ease: 'none', duration: 1 },
+        0
+      );
+
+      scrollTl.fromTo(description,
+        { y: 0, opacity: 1 },
+        { y: '-6vh', opacity: 0, ease: 'none', duration: 1 },
+        0
       );
 
       scrollTl.fromTo(cta,
         { y: 0, opacity: 1 },
-        { y: '-10vh', opacity: 0, ease: 'power2.in' },
-        0.74
+        { y: '-4vh', opacity: 0, ease: 'none', duration: 1 },
+        0
       );
 
       scrollTl.fromTo(scrollHint,
         { opacity: 1 },
-        { opacity: 0, ease: 'power2.in' },
-        0.7
+        { opacity: 0, ease: 'none', duration: 0.35 },
+        0
       );
 
       scrollTl.fromTo(bg,
         { scale: 1, y: 0 },
-        { scale: 1.06, y: '-6vh', ease: 'power2.in' },
-        0.7
+        { scale: 1.04, y: '-3vh', ease: 'none', duration: 1 },
+        0
       );
 
     }, section);
@@ -114,40 +112,29 @@ export default function HeroSection() {
     return () => ctx.revert();
   }, []);
 
-  const scrollToCreed = () => {
-    const creedSection = document.getElementById('creed');
-    if (creedSection) {
-      creedSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const scrollToTiers = () => {
-    const tiersSection = document.getElementById('tiers');
-    if (tiersSection) {
-      tiersSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const scrollToCreed = () => scrollToId('creed');
+  const scrollToTiers = () => scrollToId('tiers');
 
   return (
     <section
       ref={sectionRef}
       id="hero"
-      className="relative w-screen h-screen overflow-hidden z-10"
+      className="relative w-full h-dvh overflow-hidden"
     >
       {/* Background Image */}
       <div
         ref={bgRef}
         className="absolute inset-0 w-full h-full"
+        role="img"
+        aria-label="Torchlit stone tunnel leading into the arena"
         style={{
           backgroundImage: 'url(/hero_tunnel.jpg)',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
-          willChange: 'transform, opacity'
         }}
       />
 
-      {/* Vignette Overlay */}
-      <div className="absolute inset-0 vignette-overlay pointer-events-none" />
+      <div className="absolute inset-0 vignette-overlay pointer-events-none" aria-hidden="true" />
 
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center justify-center h-full px-6">
@@ -182,6 +169,7 @@ export default function HeroSection() {
 
         {/* Description */}
         <p
+          ref={descriptionRef}
           className="mt-4 text-arena-cream/70 text-center"
           style={{
             fontSize: 'clamp(13px, 1.1vw, 17px)',
@@ -196,6 +184,7 @@ export default function HeroSection() {
         {/* CTA Buttons */}
         <div ref={ctaRef} className="mt-10 flex flex-wrap gap-4 justify-center">
           <button
+            type="button"
             onClick={scrollToTiers}
             className="px-8 py-4 bg-arena-gold text-arena-navy font-display font-semibold text-sm tracking-widest uppercase rounded-lg hover:bg-arena-gold-light transition-all duration-300 hover:shadow-gold-glow"
             style={{ boxShadow: '0 4px 20px rgba(0,0,0,0.5), 0 8px 40px rgba(0,0,0,0.4)' }}
@@ -203,6 +192,7 @@ export default function HeroSection() {
             Enter the Arena
           </button>
           <button
+            type="button"
             onClick={scrollToCreed}
             className="px-8 py-4 border-2 border-arena-gold text-arena-gold font-display font-semibold text-sm tracking-widest uppercase rounded-lg hover:bg-arena-gold hover:text-arena-navy transition-all duration-300"
             style={{ boxShadow: '0 4px 20px rgba(0,0,0,0.5), 0 8px 40px rgba(0,0,0,0.4)' }}

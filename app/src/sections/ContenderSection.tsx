@@ -3,6 +3,8 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
 import { type LeadModalConfig } from '../components/LeadModal';
+import { pinVars, prefersReducedMotion, scrollToId } from '../lib/motion';
+import { TIER_LEADS } from '../lib/tiers';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -26,105 +28,49 @@ export default function ContenderSection({ onOpenModal }: ContenderSectionProps)
 
     if (!section || !bg || !portrait || !content || !rule) return;
 
+    if (prefersReducedMotion()) return;
+    if (window.matchMedia('(max-width: 767px)').matches) return;
+
     const ctx = gsap.context(() => {
       const scrollTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: '+=130%',
-          pin: true,
-          scrub: 0.6,
-        }
+        scrollTrigger: pinVars(section),
       });
 
-      // Background animation
       scrollTl.fromTo(bg,
-        { scale: 1.08, opacity: 0 },
-        { scale: 1.00, opacity: 1, ease: 'none' },
+        { scale: 1.05 },
+        { scale: 1, ease: 'none', duration: 1 },
         0
       );
-      scrollTl.to(bg,
-        { scale: 1.04, opacity: 0, ease: 'power2.in' },
-        0.7
-      );
 
-      // Portrait panel animation
       scrollTl.fromTo(portrait,
-        { x: '-60vw', opacity: 0, scale: 1.06 },
-        { x: 0, opacity: 1, scale: 1, ease: 'none' },
+        { x: '-18vw', opacity: 0 },
+        { x: 0, opacity: 1, ease: 'power1.out', duration: 0.6 },
         0
       );
-      scrollTl.to(portrait,
-        { x: '-40vw', opacity: 0, ease: 'power2.in' },
-        0.7
-      );
 
-      // Gold rule animation
       scrollTl.fromTo(rule,
         { scaleY: 0 },
-        { scaleY: 1, ease: 'none', transformOrigin: 'top' },
-        0.06
-      );
-      scrollTl.to(rule,
-        { scaleY: 0.6, opacity: 0, ease: 'power2.in' },
-        0.7
-      );
-
-      // Content panel animation — immediateRender:false prevents GSAP
-      // from baking opacity:0 as inline style at scrub position 0
-      scrollTl.fromTo(content,
-        { x: '18vw', opacity: 0, immediateRender: false },
-        { x: 0, opacity: 1, ease: 'none' },
+        { scaleY: 1, ease: 'power1.out', duration: 0.45, transformOrigin: 'top' },
         0.08
       );
-      scrollTl.to(content,
-        { x: '-10vw', opacity: 0, ease: 'power2.in' },
-        0.7
+
+      scrollTl.fromTo(content,
+        { x: '8vw', opacity: 0 },
+        { x: 0, opacity: 1, ease: 'power1.out', duration: 0.6 },
+        0.06
       );
-
-      // Force CTA button visible — overrides any GSAP-inherited opacity
-      const ctaButton = content.querySelector('.cta');
-      if (ctaButton) {
-        gsap.set(ctaButton, { opacity: 1, pointerEvents: 'auto', clearProps: 'none' });
-      }
-
-      // Content internal elements (text only — cta/link excluded to
-      // prevent GSAP scrub baking opacity:0 onto interactive buttons)
-      const eyebrow = content.querySelector('.eyebrow');
-      const title = content.querySelector('.title');
-      const subtitle = content.querySelector('.subtitle');
-      const body = content.querySelector('.body');
-
-      if (eyebrow) {
-        scrollTl.fromTo(eyebrow, { y: 12, opacity: 0 }, { y: 0, opacity: 1, ease: 'none' }, 0.1);
-      }
-      if (title) {
-        scrollTl.fromTo(title, { y: 16, opacity: 0 }, { y: 0, opacity: 1, ease: 'none' }, 0.12);
-      }
-      if (subtitle) {
-        scrollTl.fromTo(subtitle, { y: 14, opacity: 0 }, { y: 0, opacity: 1, ease: 'none' }, 0.14);
-      }
-      if (body) {
-        scrollTl.fromTo(body, { y: 12, opacity: 0 }, { y: 0, opacity: 1, ease: 'none' }, 0.16);
-      }
-
     }, section);
 
     return () => ctx.revert();
   }, []);
 
-  const scrollToTiers = () => {
-    const tiersSection = document.getElementById('tiers');
-    if (tiersSection) {
-      tiersSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const scrollToTiers = () => scrollToId('tiers');
 
   return (
     <section
       ref={sectionRef}
       id="contender"
-      className="relative w-screen h-screen overflow-hidden z-[14]"
+      className="relative w-full h-dvh overflow-hidden max-md:h-auto max-md:overflow-visible"
     >
       {/* Background Image */}
       <div
@@ -134,37 +80,38 @@ export default function ContenderSection({ onOpenModal }: ContenderSectionProps)
           backgroundImage: 'url(/arena_floor_wide.jpg)',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
-          willChange: 'transform, opacity'
         }}
+        role="img"
+        aria-label="The arena floor behind the contender tier"
       />
 
-      {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-arena-navy/60" />
+      <div className="absolute inset-0 bg-arena-navy/60" aria-hidden="true" />
 
       {/* Left Portrait Panel */}
       <div
         ref={portraitRef}
-        className="absolute left-0 top-0 w-[46vw] h-full"
+        className="absolute left-0 top-0 w-[46vw] h-full max-md:relative max-md:left-auto max-md:w-full max-md:h-[48vh]"
         style={{
           backgroundImage: 'url(/portrait_contender.jpg)',
           backgroundSize: 'cover',
           backgroundPosition: 'center top',
-          willChange: 'transform, opacity'
         }}
+        role="img"
+        aria-label="Two contenders in leather armor, standing back to back with swords"
       />
 
       {/* Gold Vertical Rule */}
       <div
         ref={ruleRef}
-        className="absolute left-[46vw] top-[18vh] w-[3px] h-[64vh] gold-rule"
+        className="absolute left-[46vw] top-[18vh] w-[3px] h-[64vh] gold-rule max-md:hidden"
         style={{ transformOrigin: 'top' }}
       />
 
       {/* Right Content Panel */}
       <div
         ref={contentRef}
-        className="absolute left-[46vw] top-0 w-[54vw] h-full bg-arena-navy/78 flex items-center"
-        style={{ willChange: 'transform, opacity', pointerEvents: 'auto' }}
+        className="absolute left-[46vw] top-0 w-[54vw] h-full bg-arena-navy/78 flex items-center max-md:relative max-md:left-auto max-md:w-full max-md:h-auto max-md:py-12"
+        style={{ pointerEvents: 'auto' }}
       >
         <div className="px-[8%] w-[84%]">
           {/* Eyebrow */}
@@ -197,11 +144,7 @@ export default function ContenderSection({ onOpenModal }: ContenderSectionProps)
           <button
             className="cta mt-8 px-8 py-4 bg-arena-gold text-arena-navy font-display font-semibold text-sm tracking-widest uppercase rounded-lg hover:bg-arena-gold-light transition-all duration-300 hover:shadow-gold-glow"
             style={{ pointerEvents: 'auto', position: 'relative', zIndex: 20, boxShadow: '0 4px 20px rgba(0,0,0,0.5), 0 8px 40px rgba(0,0,0,0.4)' }}
-            onClick={() => onOpenModal({
-              tag: 'arena-contender',
-              title: 'Join The Contender',
-              subtitle: 'Step into the arena. Build your foundation and start winning.',
-            })}
+            onClick={() => onOpenModal(TIER_LEADS.contender)}
           >
             Join Free
           </button>
@@ -212,7 +155,7 @@ export default function ContenderSection({ onOpenModal }: ContenderSectionProps)
             style={{ pointerEvents: 'auto', position: 'relative', zIndex: 20 }}
             className="link mt-4 flex items-center gap-2 text-arena-gold text-sm hover:text-arena-gold-light transition-colors"
           >
-            Compare all tiers
+            See the ranks
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

@@ -33,7 +33,7 @@ export default function TermsAndConditions() {
 
   return (
     <div className="relative bg-arena-navy min-h-screen">
-      <div className="grain-overlay" />
+      <div className="grain-overlay" aria-hidden="true" />
       <Navigation />
 
       <main className="relative z-10 max-w-4xl mx-auto px-6 pt-32 pb-24">
@@ -106,7 +106,7 @@ export default function TermsAndConditions() {
 
           <Section title="4. Payment and Refund Policy">
             <p><strong className="text-arena-cream">Payment:</strong> Membership fees are due as specified at enrollment. All fees are in U.S. dollars. By providing payment information, you authorize REI Arena or its payment processor to charge the applicable fees.</p>
-            <p><strong className="text-arena-cream">Refunds:</strong> Due to the digital and educational nature of our services, all sales are generally final. However, we evaluate refund requests on a case-by-case basis. To request a refund, contact us at <strong className="text-arena-gold">hello@reiarena.com</strong> within 7 days of your initial purchase. Refunds, if approved, will be processed to the original payment method within 10 business days.</p>
+            <p><strong className="text-arena-cream">Refunds:</strong> Due to the digital and educational nature of our services, all sales are generally final. However, we evaluate refund requests on a case-by-case basis. To request a refund, contact us at <a href="mailto:hello@reiarena.com" className="text-arena-gold hover:text-arena-gold-light transition-colors">hello@reiarena.com</a> within 7 days of your initial purchase. Refunds, if approved, will be processed to the original payment method within 10 business days.</p>
             <p><strong className="text-arena-cream">Cancellations:</strong> You may cancel your membership at any time. Cancellations take effect at the end of the current billing period. No prorated refunds are provided for mid-period cancellations unless otherwise agreed in writing.</p>
           </Section>
 
@@ -163,7 +163,7 @@ export default function TermsAndConditions() {
             <div className="mt-2 pl-2 space-y-1">
               <p><strong className="text-arena-cream">REI Arena</strong></p>
               <p>Email: <a href="mailto:hello@reiarena.com" className="text-arena-gold hover:text-arena-gold-light transition-colors">hello@reiarena.com</a></p>
-              <p>Phone: (704) 310-1280</p>
+              <p>Phone: <a href="tel:+17043101280" className="text-arena-gold hover:text-arena-gold-light transition-colors">(704) 310-1280</a></p>
             </div>
           </Section>
         </div>
@@ -187,7 +187,7 @@ export default function TermsAndConditions() {
             <Link to="/privacy-policy" className="text-arena-gray-blue text-sm hover:text-arena-gold transition-colors">Privacy</Link>
             <Link to="/terms-and-conditions" className="text-arena-gold text-sm font-mono tracking-widest">Terms</Link>
           </div>
-          <p className="text-arena-gray-blue/60 text-sm">© 2026 The REI Arena. All rights reserved.</p>
+          <p className="text-arena-gray-blue/60 text-sm text-center">© 2026 The REI Arena, LLC<span className="mx-2">·</span>Charlotte, NC</p>
         </div>
       </footer>
     </div>
