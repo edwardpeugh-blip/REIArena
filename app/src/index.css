@@ -48,6 +48,10 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Cinzel', serif;
   }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
   
   .font-mono {
     font-family: 'IBM Plex Mono', monospace;
@@ -117,6 +121,26 @@
 /* Keep native scrolling. CSS smooth scrolling fights GSAP scrub. */
 html {
   scroll-behavior: auto;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

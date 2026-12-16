@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import Navigation from '../components/Navigation';
 
 interface SectionProps {
   title: string;
@@ -34,9 +33,8 @@ export default function PrivacyPolicy() {
   return (
     <div className="relative bg-arena-navy min-h-screen">
       <div className="grain-overlay" aria-hidden="true" />
-      <Navigation />
 
-      <main className="relative z-10 max-w-4xl mx-auto px-6 pt-32 pb-24">
+      <main className="relative z-10 max-w-4xl mx-auto px-6 pt-16 pb-24">
         {/* Header */}
         <div className="mb-12 text-center">
           <span

@@ -1,121 +1,86 @@
-import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { scrollToId } from '../lib/motion';
 
-const navLinks = [
-  { label: 'Our Creed', href: '#creed' },
-  { label: 'Training', href: '#training' },
-  { label: 'Tiers', href: '#tiers' },
-  { label: 'Contact', href: '#contact' },
+const links = [
+  { label: 'Creed', hash: '#creed' },
+  { label: 'Levels', hash: '#levels' },
+  { label: 'Mentor', hash: '#mentor' },
+  { label: 'Contact', hash: '#contact' },
 ];
 
 export default function Navigation() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const location = useLocation();
-  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const hrefFor = (hash: string) => (pathname === '/' ? hash : `/${hash}`);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 100);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const scrollToSection = (href: string) => {
-    const id = href.replace(/^#/, '');
-    setIsMobileMenuOpen(false);
-    if (location.pathname !== '/') {
-      navigate(`/${href}`);
-      return;
-    }
-    scrollToId(id);
-    window.history.replaceState(null, '', `/${href}`);
-  };
+  const close = () => setOpen(false);
 
   return (
-    <>
-      <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isScrolled
-            ? 'bg-arena-navy/90 backdrop-blur-md border-b border-arena-gold/10'
-            : 'bg-transparent'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0E0E0C]/95 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
+        <a href={hrefFor('#hero')} className="font-display text-sm tracking-[0.22em] text-[#F4F1EA]">
+          REI ARENA
+        </a>
+
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+          {links.map((link) => (
             <a
-              href="/#hero"
-              onClick={(e) => { e.preventDefault(); scrollToSection('#hero'); }}
-              className="font-display text-arena-cream text-sm tracking-widest hover:text-arena-gold transition-colors"
-            >
-              REI ARENA
-            </a>
-
-            <div className="hidden md:flex items-center gap-8">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={`/${link.href}`}
-                  onClick={(e) => { e.preventDefault(); scrollToSection(link.href); }}
-                  className="text-arena-cream/80 text-sm hover:text-arena-gold transition-colors"
-                >
-                  {link.label}
-                </a>
-              ))}
-              <button
-                type="button"
-                onClick={() => scrollToSection('#tiers')}
-                className="px-5 py-2 border border-arena-gold text-arena-gold text-sm font-display tracking-widest uppercase rounded-lg hover:bg-arena-gold hover:text-arena-navy transition-all duration-300"
-              >
-                Enter the Arena
-              </button>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="md:hidden text-arena-cream hover:text-arena-gold transition-colors"
-              aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
-              aria-expanded={isMobileMenuOpen}
-              aria-controls="mobile-menu"
-            >
-              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
-        </div>
-      </nav>
-
-      <div
-        id="mobile-menu"
-        aria-hidden={!isMobileMenuOpen}
-        className={`fixed inset-0 z-40 bg-arena-navy/98 backdrop-blur-lg transition-all duration-300 md:hidden ${
-          isMobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-        }`}
-      >
-        <div className="flex flex-col items-center justify-center h-full gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={`/${link.href}`}
-              onClick={(e) => { e.preventDefault(); scrollToSection(link.href); }}
-              className="font-display text-arena-cream text-2xl tracking-wide hover:text-arena-gold transition-colors"
+              key={link.hash}
+              href={hrefFor(link.hash)}
+              className="text-sm text-[#C9C2B4] transition-colors hover:text-[#C4A46A]"
             >
               {link.label}
             </a>
           ))}
-          <button
-            type="button"
-            onClick={() => scrollToSection('#tiers')}
-            className="mt-4 px-8 py-4 bg-arena-gold text-arena-navy font-display font-semibold text-sm tracking-widest uppercase rounded-lg"
+          <a
+            href={hrefFor('#levels')}
+            className="rounded-md bg-[#C4A46A] px-4 py-2 text-sm font-medium text-[#14120E] transition-colors hover:bg-[#D4BC8A]"
           >
             Enter the Arena
-          </button>
-        </div>
+          </a>
+        </nav>
+
+        <button
+          type="button"
+          className="text-[#F4F1EA] md:hidden"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
       </div>
-    </>
+
+      <div
+        id="mobile-menu"
+        hidden={!open}
+        className="border-t border-white/10 bg-[#0E0E0C] px-5 py-6 md:hidden"
+      >
+        <nav className="flex flex-col gap-5" aria-label="Mobile">
+          {links.map((link) => (
+            <a
+              key={link.hash}
+              href={hrefFor(link.hash)}
+              onClick={close}
+              className="font-display text-lg tracking-wide text-[#F4F1EA]"
+            >
+              {link.label}
+            </a>
+          ))}
+          <a
+            href={hrefFor('#levels')}
+            onClick={close}
+            className="mt-2 rounded-md bg-[#C4A46A] px-4 py-3 text-center text-sm font-medium text-[#14120E]"
+          >
+            Enter the Arena
+          </a>
+          <Link to="/privacy-policy" onClick={close} className="text-sm text-[#A39E93]">
+            Privacy
+          </Link>
+        </nav>
+      </div>
+    </header>
   );
 }
