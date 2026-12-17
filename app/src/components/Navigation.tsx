@@ -8,6 +8,8 @@ const links = [
   { label: 'Contact', hash: '#contact' },
 ];
 
+const MEMBER_LOGIN_URL = 'https://www.skool.com/the-rei-arena';
+
 export default function Navigation() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
@@ -33,7 +35,9 @@ export default function Navigation() {
             </a>
           ))}
           <a
-            href={hrefFor('#levels')}
+            href={MEMBER_LOGIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="rounded-md bg-[#C4A46A] px-4 py-2 text-sm font-medium text-[#14120E] transition-colors hover:bg-[#D4BC8A]"
           >
             Enter the Arena
@@ -69,7 +73,9 @@ export default function Navigation() {
             </a>
           ))}
           <a
-            href={hrefFor('#levels')}
+            href={MEMBER_LOGIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={close}
             className="mt-2 rounded-md bg-[#C4A46A] px-4 py-3 text-center text-sm font-medium text-[#14120E]"
           >
