@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import Navigation from '../components/Navigation';
 
 export default function NotFound() {
   useEffect(() => {
@@ -8,10 +7,9 @@ export default function NotFound() {
   }, []);
 
   return (
-    <div className="relative bg-arena-navy min-h-screen">
+    <div className="relative bg-[#0E0E0C] min-h-screen">
       <div className="grain-overlay" aria-hidden="true" />
-      <Navigation />
-      <main className="relative z-10 max-w-3xl mx-auto px-6 pt-40 pb-24 text-center">
+      <main className="relative z-10 max-w-3xl mx-auto px-6 pt-24 pb-24 text-center">
         <p className="font-mono text-arena-gold text-xs tracking-widest uppercase">404</p>
         <h1
           className="font-display text-arena-cream font-bold mt-4"
