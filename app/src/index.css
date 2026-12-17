@@ -39,7 +39,8 @@
   }
   
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply text-foreground antialiased;
+    background-color: #0E0E0C;
     font-family: 'Inter', sans-serif;
     /* clip hides sideways overflow without turning the page into a second scroller */
     overflow-x: clip;
@@ -106,7 +107,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B0F17;
+  background: #0E0E0C;
 }
 
 ::-webkit-scrollbar-thumb {

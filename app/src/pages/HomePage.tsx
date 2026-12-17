@@ -123,7 +123,13 @@ export default function HomePage() {
           alt="Torchlit stone tunnel leading into the arena"
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0E0E0C] via-[#0E0E0C]/75 to-[#0E0E0C]/35" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(to top, #0E0E0C 0%, #0E0E0C 14%, rgba(14,14,12,0.78) 46%, rgba(14,14,12,0.35) 100%)',
+          }}
+        />
         <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-20 pt-32 md:px-8 md:pb-28">
           <p className="text-xs tracking-[0.28em] text-[#C4A46A] uppercase">The REI Arena</p>
           <h1 className="mt-5 max-w-3xl font-display text-[2.4rem] leading-[1.05] text-[#F4F1EA] sm:text-6xl md:text-7xl">
@@ -165,7 +171,7 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      <section id="levels" className="bg-[#131311] px-5 py-24 md:px-8 md:py-32">
+      <section id="levels" className="px-5 py-24 md:px-8 md:py-32">
         <div className="mx-auto max-w-6xl">
           <Reveal>
             <p className="text-xs tracking-[0.28em] text-[#C4A46A] uppercase">The levels</p>
@@ -229,7 +235,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-[#131311] px-5 py-16 md:px-8 md:py-20">
+      <section className="px-5 py-16 md:px-8 md:py-20">
         <Reveal className="mx-auto max-w-3xl text-center">
           <h2 className="font-display text-3xl sm:text-4xl">No warrior fights alone.</h2>
           <p className="mt-5 text-[#C9C2B4]">

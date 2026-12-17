@@ -31,7 +31,7 @@ export default function TermsAndConditions() {
   }, []);
 
   return (
-    <div className="relative bg-arena-navy min-h-screen">
+    <div className="relative bg-[#0E0E0C] min-h-screen">
       <div className="grain-overlay" aria-hidden="true" />
 
       <main className="relative z-10 max-w-4xl mx-auto px-6 pt-16 pb-24">
@@ -56,7 +56,7 @@ export default function TermsAndConditions() {
 
         {/* Content card */}
         <div
-          className="bg-arena-navy-light border border-arena-gold/15 rounded-2xl p-8 md:p-12"
+          className="bg-[#161614] border border-white/10 rounded-2xl p-8 md:p-12"
           style={{ boxShadow: '0 24px 64px rgba(0,0,0,0.5)' }}
         >
           <p className="text-arena-gray-blue leading-relaxed mb-10" style={{ fontSize: 'clamp(13px, 1vw, 15px)' }}>
