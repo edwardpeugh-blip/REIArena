@@ -5,7 +5,6 @@ import { Menu, X } from 'lucide-react';
 const links = [
   { label: 'Creed', hash: '#creed' },
   { label: 'Levels', hash: '#levels' },
-  { label: 'Mentor', hash: '#mentor' },
   { label: 'Contact', hash: '#contact' },
 ];
 
@@ -17,7 +16,7 @@ export default function Navigation() {
   const close = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0E0E0C]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 bg-[#0E0E0C]/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
         <a href={hrefFor('#hero')} className="font-display text-sm tracking-[0.22em] text-[#F4F1EA]">
           REI ARENA
@@ -56,7 +55,7 @@ export default function Navigation() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="border-t border-white/10 bg-[#0E0E0C] px-5 py-6 md:hidden"
+        className="bg-[#0E0E0C] px-5 py-6 md:hidden"
       >
         <nav className="flex flex-col gap-5" aria-label="Mobile">
           {links.map((link) => (

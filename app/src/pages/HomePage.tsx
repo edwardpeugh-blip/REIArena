@@ -149,7 +149,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="creed" className="border-t border-white/10 px-5 py-24 md:px-8 md:py-32">
+      <section id="creed" className="px-5 py-24 md:px-8 md:py-32">
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="text-xs tracking-[0.28em] text-[#C4A46A] uppercase">The creed</p>
           <h2 className="mt-6 font-display text-3xl leading-tight sm:text-5xl">
@@ -165,7 +165,7 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      <section id="levels" className="border-t border-white/10 px-5 py-24 md:px-8 md:py-32">
+      <section id="levels" className="bg-[#131311] px-5 py-24 md:px-8 md:py-32">
         <div className="mx-auto max-w-6xl">
           <Reveal>
             <p className="text-xs tracking-[0.28em] text-[#C4A46A] uppercase">The levels</p>
@@ -208,7 +208,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="training" className="border-t border-white/10 px-5 py-24 md:px-8 md:py-32">
+      <section id="training" className="px-5 py-24 md:px-8 md:py-32">
         <div className="mx-auto max-w-6xl">
           <Reveal>
             <h2 className="max-w-2xl font-display text-3xl leading-tight sm:text-5xl">
@@ -229,43 +229,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="mentor" className="border-t border-white/10 px-5 py-24 md:px-8 md:py-32">
-        <div className="mx-auto max-w-6xl">
-          <Reveal>
-            <div className="rounded-lg border-2 border-dashed border-[#C4A46A] bg-[#C4A46A]/10 px-5 py-4 text-center">
-              <p className="font-display text-sm tracking-[0.28em] text-[#C4A46A]">PLACEHOLDER</p>
-              <p className="mt-2 text-sm text-[#F4F1EA]">
-                Ed: this photo and bio are stand-ins. Replace them before this design goes live.
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="mt-12 grid items-start gap-10 md:grid-cols-[280px_1fr] md:gap-16">
-            <Reveal>
-              <div className="flex aspect-[3/4] items-center justify-center rounded-xl border-2 border-dashed border-[#C4A46A]/80 bg-[#161614] p-6 text-center">
-                <p className="text-sm leading-relaxed text-[#C4A46A]">
-                  PLACEHOLDER
-                  <span className="mt-2 block text-[#F4F1EA]">Photo of Ed Peugh</span>
-                </p>
-              </div>
-            </Reveal>
-            <Reveal>
-              <p className="text-xs tracking-[0.28em] text-[#C4A46A] uppercase">Meet your mentor</p>
-              <h2 className="mt-4 font-display text-3xl sm:text-5xl">Ed Peugh</h2>
-              <p className="mt-3 text-sm tracking-wide text-[#C4A46A]">PLACEHOLDER BIO</p>
-              <div className="mt-6 space-y-4 text-[#D9D3C7]">
-                <p>Charlotte investor and co-owner of CLTBuyers.</p>
-                <p>
-                  NCREC continuing-education provider through The REI Arena, LLC. YouTube and podcast host.
-                  Active in NCREIA and the Charlotte REIA.
-                </p>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-y border-white/10 px-5 py-16 md:px-8 md:py-20">
+      <section className="bg-[#131311] px-5 py-16 md:px-8 md:py-20">
         <Reveal className="mx-auto max-w-3xl text-center">
           <h2 className="font-display text-3xl sm:text-4xl">No warrior fights alone.</h2>
           <p className="mt-5 text-[#C9C2B4]">
